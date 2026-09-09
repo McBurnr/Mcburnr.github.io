@@ -348,6 +348,58 @@ html[data-theme="p3r"]{--accent:#2f8cff;--accent-dark:#0d3f8f;--accent-2:#9ddcff
 html[data-theme="p5r"]{--accent:#e60012;--accent-dark:#9c000c;--accent-2:#ffd000;--on-accent:#fff;--bg:#070707;--stripe:#0d0d0d;--paper:#fffdf7}
 html[data-theme="metaphor"]{--accent:#d4a72c;--accent-dark:#7a5a0c;--accent-2:#fff1c2;--on-accent:#1a1204;--bg:#0b0804;--stripe:#1a1206;--paper:#fff8e6}
 
+
+/* ---------- veiled (hidden) achievements ---------- */
+.ach.veiled .txt h3 a{pointer-events:none;letter-spacing:.1em;color:var(--accent);text-shadow:2px 0 #000,-2px 0 rgba(255,255,255,.35);animation:veilglitch 3.2s steps(1) infinite;background:none}
+.ach.veiled .txt p{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-height:2.4em}
+.ach.veiled .txt p .bar{display:inline-block;height:11px;background:#000;opacity:.8;animation:barpulse 2.6s ease-in-out infinite}
+.ach.hidden.veiled .txt p .bar{background:var(--accent);opacity:.55}
+.ach.veiled .txt p .bar:nth-child(2n){animation-delay:.6s}
+.ach.veiled .txt p .bar:nth-child(3n){animation-delay:1.1s}
+.ach.veiled .icon img{filter:blur(5px) grayscale(1) contrast(1.4);opacity:.7}
+.ach.veiled .icon::before{content:"?";position:absolute;inset:5px;display:grid;place-items:center;font-family:var(--display);font-size:2.8rem;line-height:1;color:#fff;text-shadow:0 0 10px #000,0 0 3px #000;z-index:2;animation:qpulse 1.6s ease-in-out infinite}
+.ach.veiled .stamp{animation:stampblink 1.8s steps(2) infinite}
+.ach.veiled:hover .txt h3 a{animation-duration:.5s}
+@keyframes veilglitch{0%,91%{clip-path:none;transform:none;opacity:1}92%{clip-path:inset(15% 0 45% 0);transform:translate(-4px,1px)}94%{clip-path:inset(55% 0 8% 0);transform:translate(4px,-1px);opacity:.7}96%{clip-path:inset(30% 0 30% 0);transform:translate(-2px,0)}98%{clip-path:none;transform:none}}
+@keyframes barpulse{0%,100%{opacity:.8;transform:scaleX(1)}50%{opacity:.35;transform:scaleX(.92)}}
+@keyframes qpulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18) rotate(-6deg);opacity:1}}
+@keyframes stampblink{50%{opacity:.35}}
+.ach.decoding .ach-inner{animation:decodeflash 1s ease-out}
+.ach.decoding .icon img{animation:unblur .9s ease-out both}
+@keyframes decodeflash{0%{box-shadow:0 0 0 0 var(--accent-2)}40%{box-shadow:0 0 0 8px var(--accent-2),0 0 44px var(--accent)}100%{box-shadow:none}}
+@keyframes unblur{from{filter:blur(8px) grayscale(1);opacity:.5}to{filter:none;opacity:1}}
+.decode-glyph{color:var(--accent);opacity:.8}
+.dlg-text h3.veiled-title{color:var(--accent);letter-spacing:.1em}
+
+
+/* ---------- weather-reactive backdrop ---------- */
+.bg .rain,.bg .snow,.bg .wxfog{position:absolute;inset:-10%;opacity:0;pointer-events:none;transition:opacity 1.2s}
+.bg .rain{background:repeating-linear-gradient(112deg,transparent 0 22px,rgba(255,255,255,.14) 22px 23px,transparent 23px 27px,rgba(255,255,255,.07) 27px 28px);animation:rainfall .55s linear infinite}
+@keyframes rainfall{to{transform:translate(-40px,110px)}}
+.bg .snow{background-image:radial-gradient(rgba(255,255,255,.9) 1.6px,transparent 2px),radial-gradient(rgba(255,255,255,.6) 1.2px,transparent 1.6px);background-size:90px 90px,140px 140px;background-position:0 0,40px 60px;animation:snowfall 9s linear infinite}
+@keyframes snowfall{to{background-position:30px 90px,-20px 200px}}
+.bg .wxfog{background:radial-gradient(70% 50% at 30% 60%,rgba(255,255,255,.16),transparent 70%),radial-gradient(60% 40% at 75% 30%,rgba(255,255,255,.12),transparent 70%);filter:blur(28px);animation:fog 20s ease-in-out infinite alternate}
+html[data-wx="rain"] .bg .rain,html[data-wx="storm"] .bg .rain{opacity:1}
+html[data-wx="storm"] .bg .rain{animation-duration:.35s}
+html[data-wx="storm"] .bg .slash{animation:lightning 7s steps(1) infinite;opacity:.1}
+@keyframes lightning{0%,88%{background:var(--accent)}89%{background:#fff;opacity:.5}90%{background:var(--accent)}92%{background:#fff;opacity:.35}93%,100%{background:var(--accent)}}
+html[data-wx="snow"] .bg .snow{opacity:.9}
+html[data-wx="fog"] .bg .wxfog{opacity:1}
+html[data-night="1"] .bg{filter:brightness(.82)}
+html[data-wxfx="0"] .bg{filter:none}
+html[data-wxfx="0"] .bg .rain,html[data-wxfx="0"] .bg .snow,html[data-wxfx="0"] .bg .wxfog{opacity:0!important}
+html[data-wxfx="0"] .bg .slash{animation:breathe 7s ease-in-out infinite}
+html[data-night="1"] .bg .dots{background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.5px);background-size:22px 22px}
+.date .wx.hint .wx-txt{animation:hintpulse 2.2s ease-in-out infinite}
+@keyframes hintpulse{50%{opacity:.45}}
+.wx-ask{position:fixed;z-index:80;top:96px;right:4vw;width:min(92vw,380px);background:#fff;color:#000;border:4px solid #000;padding:18px 20px 16px;box-shadow:10px 10px 0 var(--accent);clip-path:polygon(0 0,100% 2%,99% 100%,1% 98%);animation:slam .35s cubic-bezier(.2,1.2,.3,1) both}
+.wx-ask h4{margin:0 0 6px;font-family:var(--display);font-size:1.5rem;letter-spacing:.06em;text-transform:uppercase}
+.wx-ask p{margin:0 0 12px;font-weight:600;font-size:1rem;line-height:1.3}
+.wx-ask .row{display:flex;gap:8px;flex-wrap:wrap}
+.wx-ask .chip{border-color:#000;background:#000;color:#fff;padding:9px 13px;font-size:.9rem}
+.wx-ask .chip.go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media (max-width:700px){.wx-ask{top:auto;bottom:16px;right:4vw}}
+
 /* ---------- footer ---------- */
 footer{margin-top:60px;padding:60px 4vw 40px;position:relative;background:var(--accent);color:var(--on-accent);clip-path:polygon(0 12%,100% 0,100% 100%,0 100%)}
 footer::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 30px,rgba(0,0,0,.08) 30px 60px);pointer-events:none}
@@ -380,7 +432,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
 </head>
 <body>
 
-<div class="bg" aria-hidden="true"><div class="stripes"></div><div class="burst"></div><div class="slash"></div><div class="grid"></div><div class="strings"></div><div class="fog"></div><div class="static"></div><div class="scan"></div><div class="dots"></div></div>
+<div class="bg" aria-hidden="true"><div class="stripes"></div><div class="burst"></div><div class="slash"></div><div class="grid"></div><div class="strings"></div><div class="fog"></div><div class="rain"></div><div class="snow"></div><div class="wxfog"></div><div class="static"></div><div class="scan"></div><div class="dots"></div></div>
 
 <div class="cur" id="cur" aria-hidden="true"></div>
 
@@ -410,6 +462,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
     </div>
     <div class="rank" id="rank" title="Archive Confidant: levels up as you visit"><span>Confidant</span><b id="rank-n">1</b><span class="stars" id="rank-stars">★</span></div>
     <button type="button" class="chip sound" id="sound" aria-pressed="true" title="Toggle sound">♪ On</button>
+    <button type="button" class="chip sound" id="wxfx" aria-pressed="true" title="Toggle weather effects on the backdrop" hidden>☔ FX On</button>
   </div>
 </header>
 
@@ -462,12 +515,13 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
       <button type="button" class="chip tool shuffle">Shuffle Time</button>
       <button type="button" class="chip tool export">Save list</button>
       <button type="button" class="chip tool import">Load list</button>
+      <button type="button" class="chip tool rehide-all">Re-hide all</button>
       <input type="file" class="import-file" accept="application/json,.json" hidden>
-      <span class="tools-hint">Click a card to open it • ✓ marks it earned</span>
+      <span class="tools-hint">Click a card to open it • ✓ marks it earned • hidden ones decode from the dialogue</span>
     </div>
 
     <ol class="grid">
-      <li class="ach visible" style="--i:0" data-n="1" data-text="fully revived obtained all achievements." tabindex="0">
+      <li class="ach visible" style="--i:0" data-n="1" data-text="fully revived obtained all achievements." data-title="Fully Revived" data-desc="Obtained all achievements." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#01</span>
@@ -479,7 +533,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach hidden" style="--i:1" data-n="2" data-text="my other self made manifest obtained the persona izanagi." tabindex="0">
+      <li class="ach hidden" style="--i:1" data-n="2" data-text="my other self made manifest obtained the persona izanagi." data-title="My Other Self Made Manifest" data-desc="Obtained the Persona Izanagi." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#02</span>
@@ -491,7 +545,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:2" data-n="3" data-text="beat it, berserker! defeated shadow chie." tabindex="0">
+      <li class="ach hidden" style="--i:2" data-n="3" data-text="beat it, berserker! defeated shadow chie." data-title="Beat it, Berserker!" data-desc="Defeated Shadow Chie." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#03</span>
@@ -503,7 +557,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:3" data-n="4" data-text="farewell, princess! defeated shadow yukiko." tabindex="0">
+      <li class="ach hidden" style="--i:3" data-n="4" data-text="farewell, princess! defeated shadow yukiko." data-title="Farewell, Princess!" data-desc="Defeated Shadow Yukiko." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#04</span>
@@ -515,7 +569,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:4" data-n="5" data-text="see ya, mister macho! defeated shadow kanji." tabindex="0">
+      <li class="ach hidden" style="--i:4" data-n="5" data-text="see ya, mister macho! defeated shadow kanji." data-title="See Ya, Mister Macho!" data-desc="Defeated Shadow Kanji." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#05</span>
@@ -527,7 +581,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:5" data-n="6" data-text="club&#x27;s closed! defeated shadow teddie." tabindex="0">
+      <li class="ach hidden" style="--i:5" data-n="6" data-text="club&#x27;s closed! defeated shadow teddie." data-title="Club's Closed!" data-desc="Defeated Shadow Teddie." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#06</span>
@@ -539,7 +593,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:6" data-n="7" data-text="adventure&#x27;s end defeated shadow mitsuo." tabindex="0">
+      <li class="ach hidden" style="--i:6" data-n="7" data-text="adventure&#x27;s end defeated shadow mitsuo." data-title="Adventure's End" data-desc="Defeated Shadow Mitsuo." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#07</span>
@@ -551,7 +605,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:7" data-n="8" data-text="experiment terminated! defeated shadow naoto." tabindex="0">
+      <li class="ach hidden" style="--i:7" data-n="8" data-text="experiment terminated! defeated shadow naoto." data-title="Experiment Terminated!" data-desc="Defeated Shadow Naoto." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#08</span>
@@ -563,7 +617,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:8" data-n="9" data-text="end of salvation defeated kuni-no-sagiri." tabindex="0">
+      <li class="ach hidden" style="--i:8" data-n="9" data-text="end of salvation defeated kuni-no-sagiri." data-title="End of Salvation" data-desc="Defeated Kuni-no-Sagiri." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#09</span>
@@ -575,7 +629,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:9" data-n="10" data-text="humanity&#x27;s potential defeated ame-no-sagiri." tabindex="0">
+      <li class="ach hidden" style="--i:9" data-n="10" data-text="humanity&#x27;s potential defeated ame-no-sagiri." data-title="Humanity's Potential" data-desc="Defeated Ame-no-Sagiri." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#10</span>
@@ -587,7 +641,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:10" data-n="11" data-text="farewell, fog defeated kusumi-no-okami." tabindex="0">
+      <li class="ach hidden" style="--i:10" data-n="11" data-text="farewell, fog defeated kusumi-no-okami." data-title="Farewell, Fog" data-desc="Defeated Kusumi-no-Okami." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#11</span>
@@ -599,7 +653,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:11" data-n="12" data-text="grasping the truth defeated izanami-no-okami." tabindex="0">
+      <li class="ach hidden" style="--i:11" data-n="12" data-text="grasping the truth defeated izanami-no-okami." data-title="Grasping the Truth" data-desc="Defeated Izanami-no-Okami." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#12</span>
@@ -611,7 +665,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:12" data-n="13" data-text="some things never change watched an ending." tabindex="0">
+      <li class="ach hidden" style="--i:12" data-n="13" data-text="some things never change watched an ending." data-title="Some Things Never Change" data-desc="Watched an ending." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#13</span>
@@ -623,7 +677,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach visible" style="--i:13" data-n="14" data-text="fusion fanatic fused 50 personas." tabindex="0">
+      <li class="ach visible" style="--i:13" data-n="14" data-text="fusion fanatic fused 50 personas." data-title="Fusion Fanatic" data-desc="Fused 50 Personas." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#14</span>
@@ -635,7 +689,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:14" data-n="15" data-text="special fusion savant performed a special fusion using 3 or more personas." tabindex="0">
+      <li class="ach visible" style="--i:14" data-n="15" data-text="special fusion savant performed a special fusion using 3 or more personas." data-title="Special Fusion Savant" data-desc="Performed a Special Fusion using 3 or more Personas." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#15</span>
@@ -647,7 +701,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:15" data-n="16" data-text="look, nobody&#x27;s perfect witnessed a fusion accident." tabindex="0">
+      <li class="ach visible" style="--i:15" data-n="16" data-text="look, nobody&#x27;s perfect witnessed a fusion accident." data-title="Look, Nobody's Perfect" data-desc="Witnessed a fusion accident." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#16</span>
@@ -659,7 +713,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:16" data-n="17" data-text="persona for sale purchased a persona from the compendium." tabindex="0">
+      <li class="ach visible" style="--i:16" data-n="17" data-text="persona for sale purchased a persona from the compendium." data-title="Persona For Sale" data-desc="Purchased a Persona from the Compendium." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#17</span>
@@ -671,7 +725,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:17" data-n="18" data-text="focused fuser filled over half of the persona compendium." tabindex="0">
+      <li class="ach visible" style="--i:17" data-n="18" data-text="focused fuser filled over half of the persona compendium." data-title="Focused Fuser" data-desc="Filled over half of the Persona Compendium." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#18</span>
@@ -683,7 +737,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:18" data-n="19" data-text="compendium completionist filled the entire persona compendium." tabindex="0">
+      <li class="ach visible" style="--i:18" data-n="19" data-text="compendium completionist filled the entire persona compendium." data-title="Compendium Completionist" data-desc="Filled the entire Persona Compendium." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#19</span>
@@ -695,7 +749,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach hidden" style="--i:19" data-n="20" data-text="wielding truth as power obtained the persona izanagi-no-okami." tabindex="0">
+      <li class="ach hidden" style="--i:19" data-n="20" data-text="wielding truth as power obtained the persona izanagi-no-okami." data-title="Wielding Truth as Power" data-desc="Obtained the Persona Izanagi-no-Okami." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#20</span>
@@ -707,7 +761,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach visible" style="--i:20" data-n="21" data-text="thanks, marie registered a skill card." tabindex="0">
+      <li class="ach visible" style="--i:20" data-n="21" data-text="thanks, marie registered a skill card." data-title="Thanks, Marie" data-desc="Registered a Skill Card." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#21</span>
@@ -719,7 +773,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:21" data-n="22" data-text="skill card maven registered 100 skill cards." tabindex="0">
+      <li class="ach visible" style="--i:21" data-n="22" data-text="skill card maven registered 100 skill cards." data-title="Skill Card Maven" data-desc="Registered 100 Skill Cards." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#22</span>
@@ -731,7 +785,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:22" data-n="23" data-text="gimme a hand! defeated a golden hand." tabindex="0">
+      <li class="ach visible" style="--i:22" data-n="23" data-text="gimme a hand! defeated a golden hand." data-title="Gimme a Hand!" data-desc="Defeated a Golden Hand." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#23</span>
@@ -743,7 +797,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach hidden" style="--i:23" data-n="24" data-text="exemplar of strength defeated margaret." tabindex="0">
+      <li class="ach hidden" style="--i:23" data-n="24" data-text="exemplar of strength defeated margaret." data-title="Exemplar of Strength" data-desc="Defeated Margaret." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#24</span>
@@ -755,7 +809,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:24" data-n="25" data-text="no stopping the pursuit of truth defeated the reaper." tabindex="0">
+      <li class="ach hidden" style="--i:24" data-n="25" data-text="no stopping the pursuit of truth defeated the reaper." data-title="No Stopping the Pursuit of Truth" data-desc="Defeated the Reaper." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#25</span>
@@ -767,7 +821,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach visible" style="--i:25" data-n="26" data-text="competent commander performed 50 all-out attacks." tabindex="0">
+      <li class="ach visible" style="--i:25" data-n="26" data-text="competent commander performed 50 all-out attacks." data-title="Competent Commander" data-desc="Performed 50 All-Out Attacks." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#26</span>
@@ -779,7 +833,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:26" data-n="27" data-text="home run king of yasoinaba sent enemies flying 100 times." tabindex="0">
+      <li class="ach visible" style="--i:26" data-n="27" data-text="home run king of yasoinaba sent enemies flying 100 times." data-title="Home Run King of Yasoinaba" data-desc="Sent enemies flying 100 times." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#27</span>
@@ -791,7 +845,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:27" data-n="28" data-text="smash &#x27;em! initiated prime time." tabindex="0">
+      <li class="ach visible" style="--i:27" data-n="28" data-text="smash &#x27;em! initiated prime time." data-title="Smash 'Em!" data-desc="Initiated Prime Time." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#28</span>
@@ -803,7 +857,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:28" data-n="29" data-text="thrash &#x27;em! initiated prime time 30 times." tabindex="0">
+      <li class="ach visible" style="--i:28" data-n="29" data-text="thrash &#x27;em! initiated prime time 30 times." data-title="Thrash 'Em!" data-desc="Initiated Prime Time 30 times." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#29</span>
@@ -815,7 +869,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:29" data-n="30" data-text="midnight marathon performed at least 7 actions within a single turn of battle." tabindex="0">
+      <li class="ach visible" style="--i:29" data-n="30" data-text="midnight marathon performed at least 7 actions within a single turn of battle." data-title="Midnight Marathon" data-desc="Performed at least 7 actions within a single turn of battle." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#30</span>
@@ -827,7 +881,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach hidden" style="--i:30" data-n="31" data-text="i heart inaba helped aika and hanako in their search for the truth." tabindex="0">
+      <li class="ach hidden" style="--i:30" data-n="31" data-text="i heart inaba helped aika and hanako in their search for the truth." data-title="I Heart Inaba" data-desc="Helped Aika and Hanako in their search for the truth." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#31</span>
@@ -839,7 +893,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach visible" style="--i:31" data-n="32" data-text="a special someone entered a special relationship with a character." tabindex="0">
+      <li class="ach visible" style="--i:31" data-n="32" data-text="a special someone entered a special relationship with a character." data-title="A Special Someone" data-desc="Entered a special relationship with a character." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#32</span>
@@ -851,7 +905,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:32" data-n="33" data-text="a genuine bond maxed out a social link." tabindex="0">
+      <li class="ach visible" style="--i:32" data-n="33" data-text="a genuine bond maxed out a social link." data-title="A Genuine Bond" data-desc="Maxed out a Social Link." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#33</span>
@@ -863,7 +917,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:33" data-n="34" data-text="man about town maxed out 10 social links." tabindex="0">
+      <li class="ach visible" style="--i:33" data-n="34" data-text="man about town maxed out 10 social links." data-title="Man About Town" data-desc="Maxed out 10 Social Links." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#34</span>
@@ -875,7 +929,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:34" data-n="35" data-text="legend of inaba maxed out all social links." tabindex="0">
+      <li class="ach visible" style="--i:34" data-n="35" data-text="legend of inaba maxed out all social links." data-title="Legend of Inaba" data-desc="Maxed out all Social Links." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#35</span>
@@ -887,7 +941,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:35" data-n="36" data-text="nice attack! seized the advantage after encountering an enemy." tabindex="0">
+      <li class="ach visible" style="--i:35" data-n="36" data-text="nice attack! seized the advantage after encountering an enemy." data-title="Nice Attack!" data-desc="Seized the advantage after encountering an enemy." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#36</span>
@@ -899,7 +953,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:36" data-n="37" data-text="nice counter! guarded and counter-attacked after encountering an enemy." tabindex="0">
+      <li class="ach visible" style="--i:36" data-n="37" data-text="nice counter! guarded and counter-attacked after encountering an enemy." data-title="Nice Counter!" data-desc="Guarded and counter-attacked after encountering an enemy." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#37</span>
@@ -911,7 +965,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:37" data-n="38" data-text="devastating truth dealt over 999 damage in a single attack." tabindex="0">
+      <li class="ach visible" style="--i:37" data-n="38" data-text="devastating truth dealt over 999 damage in a single attack." data-title="Devastating Truth" data-desc="Dealt over 999 damage in a single attack." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#38</span>
@@ -923,7 +977,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach hidden" style="--i:38" data-n="39" data-text="quite interesting indeed hit all 3 fleeing shadows found in the dream." tabindex="0">
+      <li class="ach hidden" style="--i:38" data-n="39" data-text="quite interesting indeed hit all 3 fleeing shadows found in the dream." data-title="Quite Interesting Indeed" data-desc="Hit all 3 fleeing Shadows found in the dream." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#39</span>
@@ -935,7 +989,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach visible" style="--i:39" data-n="40" data-text="true human potential maxed all social stats." tabindex="0">
+      <li class="ach visible" style="--i:39" data-n="40" data-text="true human potential maxed all social stats." data-title="True Human Potential" data-desc="Maxed all Social Stats." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#40</span>
@@ -947,7 +1001,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach hidden" style="--i:40" data-n="41" data-text="your brotherly duty visited nanako in the hospital 3 times." tabindex="0">
+      <li class="ach hidden" style="--i:40" data-n="41" data-text="your brotherly duty visited nanako in the hospital 3 times." data-title="Your Brotherly Duty" data-desc="Visited Nanako in the hospital 3 times." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#41</span>
@@ -959,7 +1013,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach visible" style="--i:41" data-n="42" data-text="pride of yasogami high scored top of your year during exams." tabindex="0">
+      <li class="ach visible" style="--i:41" data-n="42" data-text="pride of yasogami high scored top of your year during exams." data-title="Pride of Yasogami High" data-desc="Scored top of your year during exams." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#42</span>
@@ -971,7 +1025,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:42" data-n="43" data-text="hearty challenge conquered aiya&#x27;s special." tabindex="0">
+      <li class="ach visible" style="--i:42" data-n="43" data-text="hearty challenge conquered aiya&#x27;s special." data-title="Hearty Challenge" data-desc="Conquered Aiya's special." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#43</span>
@@ -983,7 +1037,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:43" data-n="44" data-text="uniting tune watched a friend sing karaoke." tabindex="0">
+      <li class="ach visible" style="--i:43" data-n="44" data-text="uniting tune watched a friend sing karaoke." data-title="Uniting Tune" data-desc="Watched a friend sing karaoke." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#44</span>
@@ -995,7 +1049,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:44" data-n="45" data-text="bibliomania finished every book." tabindex="0">
+      <li class="ach visible" style="--i:44" data-n="45" data-text="bibliomania finished every book." data-title="Bibliomania" data-desc="Finished every book." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#45</span>
@@ -1007,7 +1061,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:45" data-n="46" data-text="master angler caught the sea guardian." tabindex="0">
+      <li class="ach visible" style="--i:45" data-n="46" data-text="master angler caught the sea guardian." data-title="Master Angler" data-desc="Caught the Sea Guardian." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#46</span>
@@ -1019,7 +1073,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:46" data-n="47" data-text="playing in the dirt caught a bug for the first time." tabindex="0">
+      <li class="ach visible" style="--i:46" data-n="47" data-text="playing in the dirt caught a bug for the first time." data-title="Playing in the Dirt" data-desc="Caught a bug for the first time." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#47</span>
@@ -1070,12 +1124,13 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
       <button type="button" class="chip tool shuffle">Shuffle Time</button>
       <button type="button" class="chip tool export">Save list</button>
       <button type="button" class="chip tool import">Load list</button>
+      <button type="button" class="chip tool rehide-all">Re-hide all</button>
       <input type="file" class="import-file" accept="application/json,.json" hidden>
-      <span class="tools-hint">Click a card to open it • ✓ marks it earned</span>
+      <span class="tools-hint">Click a card to open it • ✓ marks it earned • hidden ones decode from the dialogue</span>
     </div>
 
     <ol class="grid">
-      <li class="ach hidden" style="--i:0" data-n="1" data-text="the monster within awakened to the power of persona." tabindex="0">
+      <li class="ach hidden" style="--i:0" data-n="1" data-text="the monster within awakened to the power of persona." data-title="The Monster Within" data-desc="Awakened to the power of Persona." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#01</span>
@@ -1087,7 +1142,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:1" data-n="2" data-text="welcome to hex signed the contract and became an official member of hex." tabindex="0">
+      <li class="ach hidden" style="--i:1" data-n="2" data-text="welcome to hex signed the contract and became an official member of hex." data-title="Welcome to Hex" data-desc="Signed the contract and became an official member of Hex." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#02</span>
@@ -1099,7 +1154,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:2" data-n="3" data-text="no encores arrested the perpetrator of the hellrite stage." tabindex="0">
+      <li class="ach hidden" style="--i:2" data-n="3" data-text="no encores arrested the perpetrator of the hellrite stage." data-title="No Encores" data-desc="Arrested the perpetrator of the Hellrite Stage." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#03</span>
@@ -1111,7 +1166,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:3" data-n="4" data-text="justice always prevails arrested the perpetrator of justiceopolis." tabindex="0">
+      <li class="ach hidden" style="--i:3" data-n="4" data-text="justice always prevails arrested the perpetrator of justiceopolis." data-title="Justice Always Prevails" data-desc="Arrested the perpetrator of Justiceopolis." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#04</span>
@@ -1123,7 +1178,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:4" data-n="5" data-text="waking from the dream arrested the perpetrator of reverie dreamland." tabindex="0">
+      <li class="ach hidden" style="--i:4" data-n="5" data-text="waking from the dream arrested the perpetrator of reverie dreamland." data-title="Waking From the Dream" data-desc="Arrested the perpetrator of Reverie Dreamland." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#05</span>
@@ -1135,7 +1190,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:5" data-n="6" data-text="who will win our lady&#x27;s favor? arrested the perpetrator of craveheart tower." tabindex="0">
+      <li class="ach hidden" style="--i:5" data-n="6" data-text="who will win our lady&#x27;s favor? arrested the perpetrator of craveheart tower." data-title="Who will win our lady&#039;s favor?" data-desc="Arrested the perpetrator of Craveheart Tower." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#06</span>
@@ -1147,7 +1202,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:6" data-n="7" data-text="lowest circle of hell arrested the perpetrator of yama&#x27;s ledger." tabindex="0">
+      <li class="ach hidden" style="--i:6" data-n="7" data-text="lowest circle of hell arrested the perpetrator of yama&#x27;s ledger." data-title="Lowest Circle of Hell" data-desc="Arrested the perpetrator of Yama&#039;s Ledger." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#07</span>
@@ -1159,7 +1214,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:7" data-n="8" data-text="obsession&#x27;s reward arrested the writer of the threatening letter." tabindex="0">
+      <li class="ach hidden" style="--i:7" data-n="8" data-text="obsession&#x27;s reward arrested the writer of the threatening letter." data-title="Obsession&#039;s Reward" data-desc="Arrested the writer of the threatening letter." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#08</span>
@@ -1171,7 +1226,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:8" data-n="9" data-text="a faith-forged path foiled the scheme of the perpetrator behind the enlightenment factory." tabindex="0">
+      <li class="ach hidden" style="--i:8" data-n="9" data-text="a faith-forged path foiled the scheme of the perpetrator behind the enlightenment factory." data-title="A Faith-Forged Path" data-desc="Foiled the scheme of the perpetrator behind the Enlightenment Factory." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#09</span>
@@ -1183,7 +1238,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:9" data-n="10" data-text="the light that guides you home arrested the perpetrator of unmasked yokohama." tabindex="0">
+      <li class="ach hidden" style="--i:9" data-n="10" data-text="the light that guides you home arrested the perpetrator of unmasked yokohama." data-title="The Light That Guides You Home" data-desc="Arrested the perpetrator of Unmasked Yokohama." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#10</span>
@@ -1195,7 +1250,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach hidden" style="--i:10" data-n="11" data-text="our stories go on watched the good ending." tabindex="0">
+      <li class="ach hidden" style="--i:10" data-n="11" data-text="our stories go on watched the good ending." data-title="Our Stories Go On" data-desc="Watched the good ending." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#11</span>
@@ -1207,7 +1262,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach visible" style="--i:11" data-n="12" data-text="birth of a mod master unlock all possible upgrades on a single weapon." tabindex="0">
+      <li class="ach visible" style="--i:11" data-n="12" data-text="birth of a mod master unlock all possible upgrades on a single weapon." data-title="Birth of a Mod Master" data-desc="Unlock all possible upgrades on a single weapon." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#12</span>
@@ -1219,7 +1274,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:12" data-n="13" data-text="walking the yokohama beat unlocked everything yokohama has to offer." tabindex="0">
+      <li class="ach visible" style="--i:12" data-n="13" data-text="walking the yokohama beat unlocked everything yokohama has to offer." data-title="Walking the Yokohama Beat" data-desc="Unlocked everything Yokohama has to offer." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#13</span>
@@ -1231,7 +1286,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:13" data-n="14" data-text="smart cookie aced an exam." tabindex="0">
+      <li class="ach visible" style="--i:13" data-n="14" data-text="smart cookie aced an exam." data-title="Smart Cookie" data-desc="Aced an exam." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#14</span>
@@ -1243,7 +1298,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:14" data-n="15" data-text="lonely no more maxed out all major arcana connections." tabindex="0">
+      <li class="ach visible" style="--i:14" data-n="15" data-text="lonely no more maxed out all major arcana connections." data-title="Lonely No More" data-desc="Maxed out all Major Arcana Connections." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#15</span>
@@ -1255,7 +1310,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:15" data-n="16" data-text="beacons of starlight unlocked all major arcana connections." tabindex="0">
+      <li class="ach visible" style="--i:15" data-n="16" data-text="beacons of starlight unlocked all major arcana connections." data-title="Beacons of Starlight" data-desc="Unlocked all Major Arcana Connections." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#16</span>
@@ -1267,7 +1322,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:16" data-n="17" data-text="threads entwined found romance." tabindex="0">
+      <li class="ach visible" style="--i:16" data-n="17" data-text="threads entwined found romance." data-title="Threads Entwined" data-desc="Found romance." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#17</span>
@@ -1279,7 +1334,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:17" data-n="18" data-text="they are my strength maxed out any major arcana connection." tabindex="0">
+      <li class="ach visible" style="--i:17" data-n="18" data-text="they are my strength maxed out any major arcana connection." data-title="They Are My Strength" data-desc="Maxed out any Major Arcana Connection." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#18</span>
@@ -1291,7 +1346,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach hidden" style="--i:18" data-n="19" data-text="we fight as one awakened your true persona." tabindex="0">
+      <li class="ach hidden" style="--i:18" data-n="19" data-text="we fight as one awakened your true persona." data-title="We Fight As One" data-desc="Awakened your true Persona." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#19</span>
@@ -1303,7 +1358,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           <span class="stamp">Hidden</span>
         </div>
       </li>
-      <li class="ach visible" style="--i:19" data-n="20" data-text="baby boom conceived 10 personas." tabindex="0">
+      <li class="ach visible" style="--i:19" data-n="20" data-text="baby boom conceived 10 personas." data-title="Baby Boom" data-desc="Conceived 10 Personas." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#20</span>
@@ -1315,7 +1370,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:20" data-n="21" data-text="the art of the handoff perform three handoffs in a row." tabindex="0">
+      <li class="ach visible" style="--i:20" data-n="21" data-text="the art of the handoff perform three handoffs in a row." data-title="The Art of the Handoff" data-desc="Perform three handoffs in a row." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#21</span>
@@ -1327,7 +1382,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:21" data-n="22" data-text="bloodied badges used at least one bloodstruck skill on every party member." tabindex="0">
+      <li class="ach visible" style="--i:21" data-n="22" data-text="bloodied badges used at least one bloodstruck skill on every party member." data-title="Bloodied Badges" data-desc="Used at least one Bloodstruck skill on every party member." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#22</span>
@@ -1339,7 +1394,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:22" data-n="23" data-text="wilhelmina&#x27;s sincerest thanks arrested 10 wanted shadows and reported them to wilhelmina." tabindex="0">
+      <li class="ach visible" style="--i:22" data-n="23" data-text="wilhelmina&#x27;s sincerest thanks arrested 10 wanted shadows and reported them to wilhelmina." data-title="Wilhelmina&#039;s Sincerest Thanks" data-desc="Arrested 10 Wanted Shadows and reported them to Wilhelmina." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#23</span>
@@ -1351,7 +1406,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:23" data-n="24" data-text="deadly force dealt over 5000 damage in a single attack." tabindex="0">
+      <li class="ach visible" style="--i:23" data-n="24" data-text="deadly force dealt over 5000 damage in a single attack." data-title="Deadly Force" data-desc="Dealt over 5000 damage in a single attack." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#24</span>
@@ -1363,7 +1418,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:24" data-n="25" data-text="trick shot caller initiated 20 battles using special rounds." tabindex="0">
+      <li class="ach visible" style="--i:24" data-n="25" data-text="trick shot caller initiated 20 battles using special rounds." data-title="Trick Shot Caller" data-desc="Initiated 20 battles using special rounds." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#25</span>
@@ -1375,7 +1430,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:25" data-n="26" data-text="convicted feline arrested a cat burglar." tabindex="0">
+      <li class="ach visible" style="--i:25" data-n="26" data-text="convicted feline arrested a cat burglar." data-title="Convicted Feline" data-desc="Arrested a Cat Burglar." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#26</span>
@@ -1387,7 +1442,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:26" data-n="27" data-text="crimebuster performed 50 arrests." tabindex="0">
+      <li class="ach visible" style="--i:26" data-n="27" data-text="crimebuster performed 50 arrests." data-title="Crimebuster" data-desc="Performed 50 arrests." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#27</span>
@@ -1399,7 +1454,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:27" data-n="28" data-text="thornbreaker destroy all thorns in a single underworld." tabindex="0">
+      <li class="ach visible" style="--i:27" data-n="28" data-text="thornbreaker destroy all thorns in a single underworld." data-title="Thornbreaker" data-desc="Destroy all thorns in a single Underworld." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#28</span>
@@ -1411,7 +1466,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:28" data-n="29" data-text="search and seizure opened 100 treasure chests." tabindex="0">
+      <li class="ach visible" style="--i:28" data-n="29" data-text="search and seizure opened 100 treasure chests." data-title="Search and Seizure" data-desc="Opened 100 treasure chests." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#29</span>
@@ -1423,7 +1478,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:29" data-n="30" data-text="hex on the offensive got the advantage in battle 50 times." tabindex="0">
+      <li class="ach visible" style="--i:29" data-n="30" data-text="hex on the offensive got the advantage in battle 50 times." data-title="Hex on the Offensive" data-desc="Got the advantage in battle 50 times." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#30</span>
@@ -1435,7 +1490,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:30" data-n="31" data-text="knock knock performed a breach." tabindex="0">
+      <li class="ach visible" style="--i:30" data-n="31" data-text="knock knock performed a breach." data-title="Knock Knock" data-desc="Performed a Breach." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#31</span>
@@ -1447,7 +1502,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:31" data-n="32" data-text="a true monster defeated the reaper." tabindex="0">
+      <li class="ach visible" style="--i:31" data-n="32" data-text="a true monster defeated the reaper." data-title="A True Monster" data-desc="Defeated the Reaper." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#32</span>
@@ -1459,7 +1514,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:32" data-n="33" data-text="fusion novice performed a dyad fusion." tabindex="0">
+      <li class="ach visible" style="--i:32" data-n="33" data-text="fusion novice performed a dyad fusion." data-title="Fusion Novice" data-desc="Performed a Dyad Fusion." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#33</span>
@@ -1471,7 +1526,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:33" data-n="34" data-text="fusion master performed a fusion with three or more personas." tabindex="0">
+      <li class="ach visible" style="--i:33" data-n="34" data-text="fusion master performed a fusion with three or more personas." data-title="Fusion Master" data-desc="Performed a fusion with three or more Personas." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#34</span>
@@ -1483,7 +1538,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:34" data-n="35" data-text="behold! create a spirit crystal through spirit crystallization." tabindex="0">
+      <li class="ach visible" style="--i:34" data-n="35" data-text="behold! create a spirit crystal through spirit crystallization." data-title="Behold!" data-desc="Create a spirit crystal through Spirit Crystallization." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#35</span>
@@ -1495,7 +1550,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:35" data-n="36" data-text="fusion esoterica created masakado." tabindex="0">
+      <li class="ach visible" style="--i:35" data-n="36" data-text="fusion esoterica created masakado." data-title="Fusion Esoterica" data-desc="Created Masakado." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#36</span>
@@ -1507,7 +1562,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:36" data-n="37" data-text="wild card caused a skill to change with an arcana card." tabindex="0">
+      <li class="ach visible" style="--i:36" data-n="37" data-text="wild card caused a skill to change with an arcana card." data-title="Wild Card" data-desc="Caused a skill to change with an Arcana card." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#37</span>
@@ -1519,7 +1574,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:37" data-n="38" data-text="just be brave and ask invited someone out to an event." tabindex="0">
+      <li class="ach visible" style="--i:37" data-n="38" data-text="just be brave and ask invited someone out to an event." data-title="Just Be Brave and Ask" data-desc="Invited someone out to an event." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#38</span>
@@ -1531,7 +1586,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:38" data-n="39" data-text="part-time master tried every part-time job." tabindex="0">
+      <li class="ach visible" style="--i:38" data-n="39" data-text="part-time master tried every part-time job." data-title="Part-Time Master" data-desc="Tried every part-time job." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#39</span>
@@ -1543,7 +1598,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:39" data-n="40" data-text="pursuer of potential maxed out one social stat." tabindex="0">
+      <li class="ach visible" style="--i:39" data-n="40" data-text="pursuer of potential maxed out one social stat." data-title="Pursuer of Potential" data-desc="Maxed out one Social Stat." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#40</span>
@@ -1555,7 +1610,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:40" data-n="41" data-text="peak performance maxed out all social stats." tabindex="0">
+      <li class="ach visible" style="--i:40" data-n="41" data-text="peak performance maxed out all social stats." data-title="Peak Performance" data-desc="Maxed out all Social Stats." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#41</span>
@@ -1567,7 +1622,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:41" data-n="42" data-text="record keeper added more than 100 entries to the notebook." tabindex="0">
+      <li class="ach visible" style="--i:41" data-n="42" data-text="record keeper added more than 100 entries to the notebook." data-title="Record Keeper" data-desc="Added more than 100 entries to the Notebook." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#42</span>
@@ -1579,7 +1634,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:42" data-n="43" data-text="following the thread created a lead with three red strings remaining during an investigation meeting." tabindex="0">
+      <li class="ach visible" style="--i:42" data-n="43" data-text="following the thread created a lead with three red strings remaining during an investigation meeting." data-title="Following The Thread" data-desc="Created a lead with three red strings remaining during an investigation meeting." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#43</span>
@@ -1591,7 +1646,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:43" data-n="44" data-text="still coming out of your shell, huh? helped look after senpai." tabindex="0">
+      <li class="ach visible" style="--i:43" data-n="44" data-text="still coming out of your shell, huh? helped look after senpai." data-title="Still coming out of your shell, huh?" data-desc="Helped look after Senpai." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#44</span>
@@ -1603,7 +1658,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:44" data-n="45" data-text="retro gaming 101 played police panic." tabindex="0">
+      <li class="ach visible" style="--i:44" data-n="45" data-text="retro gaming 101 played police panic." data-title="Retro Gaming 101" data-desc="Played Police Panic." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#45</span>
@@ -1615,7 +1670,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:45" data-n="46" data-text="friends forever... and ever... arrested the wanted shadow alice." tabindex="0">
+      <li class="ach visible" style="--i:45" data-n="46" data-text="friends forever... and ever... arrested the wanted shadow alice." data-title="Friends Forever... anD EvEr..." data-desc="Arrested the Wanted Shadow Alice." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#46</span>
@@ -1627,7 +1682,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:46" data-n="47" data-text="the power of bonds unlocked 10 connection abilities." tabindex="0">
+      <li class="ach visible" style="--i:46" data-n="47" data-text="the power of bonds unlocked 10 connection abilities." data-title="The Power of Bonds" data-desc="Unlocked 10 Connection abilities." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#47</span>
@@ -1639,7 +1694,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           
         </div>
       </li>
-      <li class="ach visible" style="--i:47" data-n="48" data-text="how many friends can a guy have? formed 80 connections." tabindex="0">
+      <li class="ach visible" style="--i:47" data-n="48" data-text="how many friends can a guy have? formed 80 connections." data-title="How many friends can a guy have?" data-desc="Formed 80 Connections." tabindex="0">
         <div class="ach-inner">
           <button type="button" class="earn" aria-label="Toggle earned" title="Mark as earned"><span>✓</span></button>
           <span class="num">#48</span>
@@ -1669,6 +1724,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
         <div class="dlg-actions">
           <button type="button" class="chip" id="dlg-earn">Mark earned</button>
           <button type="button" class="chip" id="dlg-card">Calling card</button>
+          <button type="button" class="chip" id="dlg-rehide" hidden>Re-hide</button>
           <a class="chip" id="dlg-src" href="#" target="_blank" rel="noopener">Source</a>
         </div>
       </div>
@@ -1770,7 +1826,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
         if (state.filter === 'visible' && li.classList.contains('hidden')) ok = false;
         if (state.filter === 'earned' && !li.classList.contains('earned')) ok = false;
         if (state.filter === 'missing' && li.classList.contains('earned')) ok = false;
-        if (state.q && li.dataset.text.indexOf(state.q) === -1) ok = false;
+        if (state.q && (li.classList.contains('veiled') ? 'hidden ???'.indexOf(state.q) === -1 : li.dataset.text.indexOf(state.q) === -1)) ok = false;
         li.classList.toggle('out', !ok);
         if (ok) shown++;
       });
@@ -1788,7 +1844,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
       state.sort = (state.sort + 1) % 3;
       var order = items.slice();
       if (state.sort) order.sort(function (a, b) {
-        var r = a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);
+        var r = (a.dataset.title || '').localeCompare(b.dataset.title || '');
         return state.sort === 1 ? r : -r;
       });
       order.forEach(function (li) { grid.appendChild(li); });
@@ -1975,6 +2031,60 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
     });
   });
 
+
+  /* ======================= veiled hidden achievements ======================= */
+  var revealed = load('ma-revealed', {});
+  var GLYPHS = '#%&@*!?/\\<>=+▚▞▟▙█▓▒░アイウエオカキクケコサシスセソ';
+  function glyph() { return GLYPHS[Math.floor(Math.random() * GLYPHS.length)]; }
+  function scrambleText(len) { var o = ''; for (var i = 0; i < len; i++) o += (i % 5 === 4) ? ' ' : glyph(); return o; }
+  function isRevealed(gid, n) { return (revealed[gid] || []).indexOf(n) !== -1; }
+  function setRevealed(gid, n, on) {
+    var arr = revealed[gid] || []; var i = arr.indexOf(n);
+    if (on && i === -1) arr.push(n); if (!on && i !== -1) arr.splice(i, 1);
+    revealed[gid] = arr; save('ma-revealed', revealed);
+  }
+  function decode(el, text, dur, cb) {
+    var t0 = performance.now(); dur = dur || 900;
+    if (reduce) { el.textContent = text; if (cb) cb(); return; }
+    (function frame() {
+      var p = Math.min(1, (performance.now() - t0) / dur), cut = Math.floor(p * text.length), out = '';
+      for (var i = 0; i < text.length; i++) out += i < cut || text[i] === ' ' ? text[i] : glyph();
+      el.textContent = out;
+      if (p < 1) setTimeout(frame, 32); else { el.textContent = text; if (cb) cb(); }
+    })();
+  }
+  function veil(li) {
+    li.classList.add('veiled');
+    var a = li.querySelector('h3 a'), p = li.querySelector('.txt p');
+    a.textContent = scrambleText(Math.max(6, Math.min(16, li.dataset.title.length)));
+    p.innerHTML = ''; var bars = 3 + Math.floor(Math.random() * 3);
+    for (var i = 0; i < bars; i++) { var b = document.createElement('span'); b.className = 'bar'; b.style.width = (14 + Math.random() * 30) + '%'; p.appendChild(b); }
+  }
+  function unveil(li, animate) {
+    li.classList.remove('veiled');
+    var a = li.querySelector('h3 a'), p = li.querySelector('.txt p');
+    if (animate) {
+      li.classList.add('decoding'); setTimeout(function () { li.classList.remove('decoding'); }, 1100);
+      decode(a, li.dataset.title, 900); decode(p, li.dataset.desc, 1200);
+    } else { a.textContent = li.dataset.title; p.textContent = li.dataset.desc; }
+  }
+  function revealCard(li) { var g = gameOf(li); setRevealed(g.dataset.game, +li.dataset.n, true); unveil(li, true); if (g.__apply) g.__apply(); }
+  function hideCard(li) { var g = gameOf(li); setRevealed(g.dataset.game, +li.dataset.n, false); veil(li); if (g.__apply) g.__apply(); }
+  games.forEach(function (g) {
+    g.querySelectorAll('.ach.hidden').forEach(function (li) { if (isRevealed(g.dataset.game, +li.dataset.n)) unveil(li, false); else veil(li); });
+    g.querySelector('.rehide-all').addEventListener('click', function () {
+      g.querySelectorAll('.ach.hidden:not(.veiled)').forEach(hideCard); sfx.sting(); if (dlgLi && gameOf(dlgLi) === g && dlgLi.classList.contains('veiled')) openDialogue(dlgLi);
+    });
+    /* hover: the scramble twitches */
+    g.addEventListener('mouseover', function (e) {
+      var li = e.target.closest('.ach.veiled'); if (!li || li.__twitch) return;
+      var a = li.querySelector('h3 a'), n = 0; li.__twitch = setInterval(function () {
+        a.textContent = scrambleText(a.textContent.length); if (++n > 7) { clearInterval(li.__twitch); li.__twitch = null; }
+      }, 70);
+    });
+  });
+  MA.revealCard = revealCard;
+
   /* ======================= dialogue box ======================= */
   var dlg = document.getElementById('dlg'), dlgLi = null, typeTimer = null;
   var dlgTitle = document.getElementById('dlg-title'), dlgNum = document.getElementById('dlg-num'), dlgType = document.getElementById('dlg-type');
@@ -1994,18 +2104,25 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
   function openDialogue(li) {
     dlgLi = li; var g = gameOf(li);
     document.getElementById('dlg-name').textContent = g.dataset.navi || 'Navi';
-    dlgTitle.firstChild.textContent = li.querySelector('h3').textContent; dlgNum.textContent = '#' + ('0' + li.dataset.n).slice(-2) + ' · ' + g.dataset.name;
+    var veiled = li.classList.contains('veiled');
+    dlgTitle.firstChild.textContent = veiled ? scrambleText(Math.min(14, li.dataset.title.length)) : li.dataset.title; dlgTitle.classList.toggle('veiled-title', veiled);
+    document.getElementById('dlg-rehide').hidden = !(li.classList.contains('hidden') && !veiled);
+    dlgNum.textContent = '#' + ('0' + li.dataset.n).slice(-2) + ' · ' + g.dataset.name;
     dlgImg.src = li.querySelector('.icon img').src; dlgSrc.href = li.querySelector('h3 a').href;
-    var desc = li.querySelector('p').textContent, hidden = li.classList.contains('hidden');
-    var intro = hidden ? 'Careful, this one is a hidden achievement. ' : 'Here is what I have on this one. ';
-    typeText(dlgType, intro, function () {
-      if (hidden) {
-        var sp = document.createElement('span'); sp.className = 'spoiler'; sp.textContent = desc;
-        var hint = document.createElement('span'); hint.className = 'spoiler-hint'; hint.textContent = ' [reveal spoiler]';
-        function reveal() { sp.classList.add('show'); hint.remove(); sfx.shing(); }
+    var desc = li.dataset.desc, hidden = li.classList.contains('hidden');
+    var intro = veiled ? 'This one is classified. Reveal it and I will decode the file. ' : hidden ? 'A hidden achievement, already decoded for you. ' : 'Here is what I have on this one. ';
+    if (!veiled) { typeText(dlgType, intro + desc); } else typeText(dlgType, intro, function () {
+      if (veiled) {
+        var sp = document.createElement('span'); sp.className = 'spoiler'; sp.textContent = scrambleText(Math.min(60, desc.length));
+        var hint = document.createElement('span'); hint.className = 'spoiler-hint'; hint.textContent = ' [decode spoiler]';
+        function reveal() {
+          hint.remove(); sp.classList.add('show'); sfx.shing();
+          revealCard(li); dlgTitle.classList.remove('veiled-title'); document.getElementById('dlg-rehide').hidden = false;
+          decode(dlgTitle.firstChild, li.dataset.title, 900); decode(sp, desc, 1300);
+        }
         sp.addEventListener('click', reveal); hint.addEventListener('click', reveal);
         dlgType.querySelector('.caret').remove(); dlgType.appendChild(sp); dlgType.appendChild(hint);
-      } else { typeText(dlgType, intro + desc); }
+      }
     });
     dlgNotes.value = notes[noteKey(li)] || ''; paintDialogueEarn();
     dlg.classList.add('on'); sfx.click();
@@ -2015,6 +2132,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeDialogue(); modal.hidden = true; } });
   dlgNotes.addEventListener('input', function () { if (!dlgLi) return; notes[noteKey(dlgLi)] = dlgNotes.value; save('ma-notes', notes); });
   dlgEarn.addEventListener('click', function () { if (dlgLi) toggleEarned(dlgLi); });
+  document.getElementById('dlg-rehide').addEventListener('click', function () { if (!dlgLi) return; hideCard(dlgLi); sfx.click(); openDialogue(dlgLi); });
 
   /* ======================= calling card ======================= */
   var modal = document.getElementById('modal'), canvas = document.getElementById('card-canvas'), ctx = canvas.getContext('2d');
@@ -2042,9 +2160,9 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
     ctx.fillStyle = '#000'; ctx.font = '700 26px ' + body; ctx.textBaseline = 'alphabetic';
     ctx.fillText(('TO THE ONE WHO SEEKS · ' + g.dataset.name).toUpperCase(), 140, 225);
     ctx.font = '700 84px ' + disp; ctx.fillStyle = '#000';
-    var ty = wrap(dlgLi.querySelector('h3').textContent.toUpperCase(), 140, 315, 640, 82, 2);
+    var ty = wrap((dlgLi.classList.contains('veiled') ? '? ? ? ? ?' : dlgLi.dataset.title).toUpperCase(), 140, 315, 640, 82, 2);
     ctx.font = '600 34px ' + body; ctx.fillStyle = '#222';
-    ty = wrap(dlgLi.classList.contains('hidden') ? '(a hidden achievement… you know what you did.)' : dlgLi.querySelector('p').textContent, 140, ty + 18, 640, 42, 4);
+    ty = wrap(dlgLi.classList.contains('veiled') ? '(a hidden achievement… you know what you did.)' : dlgLi.dataset.desc, 140, ty + 18, 640, 42, 4);
     ctx.font = '700 30px ' + body; ctx.fillStyle = '#000';
     ctx.fillText('WE HAVE TAKEN YOUR HEART. SIGNED,', 140, H - 175);
     ctx.save(); ctx.translate(140, H - 118); ctx.rotate(-.04); ctx.fillStyle = accent; ctx.fillRect(-10, -50, Math.min(560, ctx.measureText(name.toUpperCase()).width * 2.2 + 60), 66);
@@ -2075,7 +2193,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
       canvas.toBlob(function (blob) {
         if (!blob) { note.textContent = 'Could not export. Right-click the image and choose "Save image as…" instead.'; return; }
         var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-        a.download = 'calling-card-' + dlgLi.querySelector('h3').textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.png';
+        a.download = 'calling-card-' + (dlgLi.classList.contains('veiled') ? 'hidden-' + dlgLi.dataset.n : dlgLi.dataset.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.png';
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
         note.textContent = 'Saved. Post it in Discord and take some hearts.';
       }, 'image/png');
@@ -2142,21 +2260,23 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
     var h = now.getHours(); document.getElementById('d-tod').textContent = h < 5 ? 'LATE NIGHT' : h < 12 ? 'MORNING' : h < 15 ? 'DAYTIME' : h < 18 ? 'AFTERNOON' : h < 22 ? 'EVENING' : 'LATE NIGHT';
     var ico = document.querySelector('#d-wx .wx-ico'), txt = document.querySelector('#d-wx .wx-txt');
     function describe(code) {
-      if (code === 0) return ['☀️', 'Clear']; if (code <= 2) return ['🌤️', 'Fair']; if (code === 3) return ['☁️', 'Cloudy'];
-      if (code <= 48) return ['🌫️', 'Fog']; if (code <= 57) return ['🌦️', 'Drizzle']; if (code <= 67) return ['🌧️', 'Rain'];
-      if (code <= 77) return ['❄️', 'Snow']; if (code <= 82) return ['🌧️', 'Showers']; if (code <= 86) return ['🌨️', 'Snow']; return ['⛈️', 'Storm'];
+      if (code === 0) return ['☀️', 'Clear', 'clear']; if (code <= 2) return ['🌤️', 'Fair', 'clear']; if (code === 3) return ['☁️', 'Cloudy', 'cloud'];
+      if (code <= 48) return ['🌫️', 'Fog', 'fog']; if (code <= 57) return ['🌦️', 'Drizzle', 'rain']; if (code <= 67) return ['🌧️', 'Rain', 'rain'];
+      if (code <= 77) return ['❄️', 'Snow', 'snow']; if (code <= 82) return ['🌧️', 'Showers', 'rain']; if (code <= 86) return ['🌨️', 'Snow', 'snow']; return ['⛈️', 'Storm', 'storm'];
     }
+    if (h < 6 || h >= 19) document.documentElement.setAttribute('data-night', '1');
     function fetchWx(lat, lon, label) {
       txt.textContent = 'loading'; ico.textContent = '…';
       fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code&temperature_unit=fahrenheit')
         .then(function (r) { return r.json(); })
-        .then(function (d) { var w = describe(d.current.weather_code); ico.textContent = w[0]; txt.textContent = w[1] + ' ' + Math.round(d.current.temperature_2m) + '°F' + (label ? ' · ' + label : ''); })
+        .then(function (d) { var w = describe(d.current.weather_code); ico.textContent = w[0]; txt.textContent = w[1] + ' ' + Math.round(d.current.temperature_2m) + '°F' + (label ? ' · ' + label : ''); document.documentElement.setAttribute('data-wx', w[2]); wxEl.classList.remove('hint'); })
         .catch(function () { ico.textContent = '📡'; txt.textContent = 'offline'; });
     }
-    var saved = load('ma-wx', null);
+    var saved = load('ma-wx', null), wxEl = document.getElementById('d-wx');
     function pickCity() {
       var q = prompt('City for the weather panel (e.g. "Yokohama" or "Portland, OR"):', saved ? saved.name : '');
       if (!q) return;
+      txt.textContent = 'searching';
       fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=1')
         .then(function (r) { return r.json(); })
         .then(function (d) {
@@ -2164,13 +2284,31 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
           var c = d.results[0]; saved = { lat: c.latitude, lon: c.longitude, name: c.name }; save('ma-wx', saved); fetchWx(c.latitude, c.longitude, c.name);
         }).catch(function () { txt.textContent = 'offline'; });
     }
+    function useLocation() {
+      if (!navigator.geolocation) { pickCity(); return; }
+      txt.textContent = 'locating'; ico.textContent = '📡';
+      navigator.geolocation.getCurrentPosition(function (p) {
+        saved = { lat: p.coords.latitude, lon: p.coords.longitude, name: 'here' }; save('ma-wx', saved); fetchWx(p.coords.latitude, p.coords.longitude, '');
+      }, function () { ico.textContent = '📍'; txt.textContent = 'set city'; pickCity(); }, { timeout: 8000 });
+    }
+    function ask() {
+      var old = document.querySelector('.wx-ask'); if (old) { old.remove(); return; }
+      var box = document.createElement('div'); box.className = 'wx-ask';
+      box.innerHTML = '<h4>Weather-aware page</h4><p>Like the Persona calendar, this panel can show your local weather, and the backdrop reacts to it: rain streaks, snowfall, fog, lightning, and a darker night mode.</p><p>It only runs if you opt in. Your city or coordinates are kept on this device and sent only to the Open-Meteo weather service.</p><div class="row"><button type="button" class="chip go">Use my location</button><button type="button" class="chip city">Type a city</button><button type="button" class="chip no">Not now</button></div>';
+      box.querySelector('.go').addEventListener('click', function () { box.remove(); useLocation(); });
+      box.querySelector('.city').addEventListener('click', function () { box.remove(); pickCity(); });
+      box.querySelector('.no').addEventListener('click', function () { box.remove(); });
+      document.body.appendChild(box);
+    }
+    var fxBtn = document.getElementById('wxfx'), fxOn = load('ma-wxfx', true);
+    function paintFx() { fxBtn.hidden = !saved; fxBtn.setAttribute('aria-pressed', fxOn ? 'true' : 'false'); fxBtn.textContent = fxOn ? '☔ FX On' : '☔ FX Off'; if (fxOn) document.documentElement.removeAttribute('data-wxfx'); else document.documentElement.setAttribute('data-wxfx', '0'); }
+    fxBtn.addEventListener('click', function () { fxOn = !fxOn; save('ma-wxfx', fxOn); paintFx(); });
+    var _fetchWx = fetchWx; fetchWx = function (lat, lon, label) { _fetchWx(lat, lon, label); paintFx(); };
+    paintFx();
     var panel = document.getElementById('date-panel');
-    panel.addEventListener('click', pickCity); panel.addEventListener('keydown', function (e) { if (e.key === 'Enter') pickCity(); });
-    if (saved) fetchWx(saved.lat, saved.lon, saved.name);
-    else if (navigator.geolocation) {
-      txt.textContent = 'locating';
-      navigator.geolocation.getCurrentPosition(function (p) { fetchWx(p.coords.latitude, p.coords.longitude, ''); }, function () { ico.textContent = '📍'; txt.textContent = 'set city'; }, { timeout: 8000 });
-    } else { ico.textContent = '📍'; txt.textContent = 'set city'; }
+    panel.addEventListener('click', ask); panel.addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(); });
+    if (saved) fetchWx(saved.lat, saved.lon, saved.name === 'here' ? '' : saved.name);
+    else { ico.textContent = '🌦️'; txt.textContent = 'weather-aware · tap'; wxEl.classList.add('hint'); panel.title = 'This page can react to your local weather. Click to learn more and opt in.'; }
   })();
 
   /* first paint of checklist state for the active game */
