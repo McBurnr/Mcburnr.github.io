@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>릴테이프 가이드 | 다이너마이트 블루</title>
+<meta name="description" content="다이너마이트 블루 릴테이프 정리: 디비전, 덱과 족보, 족보 판별기, 금고와 숙련, 릴 강화, 도감, 이펙터, 추천 진행 순서.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #111318;
+  --bg2: #171a21;
+  --panel: #1d2029;
+  --panel2: #252935;
+  --line: #2f3442;
+  --text: #ebe7de;
+  --muted: #a6a194;
+  --red: #e5483a;
+  --gold: #f0c040;
+  --dust: #e0703a;
+  --north: #7fc8ff;
+  --steam: #c9a86a;
+  --common: #9aa6b8;
+  --rare: #5aa9ff;
+  --legend: #f0c040;
+  --fate: #ff6fd0;
+  --ok: #6fcf8f;
+  --bad: #ef6a5b;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html[lang="ko"] .en, html[lang="en"] .ko { display: none !important; }
+a { color: var(--gold); }
+h1, h2, h3, h4 { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-weight: 400; letter-spacing: .01em; line-height: 1.25; }
+h2 { font-size: 30px; margin: 0 0 6px; }
+h3 { font-size: 21px; margin: 28px 0 10px; }
+h4 { font-size: 18px; margin: 0 0 6px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+strong { color: #fff; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+.small { font-size: 13.5px; color: var(--muted); }
+
+/* header */
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(229,72,58,.28), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(240,192,64,.12), transparent 40%),
+    linear-gradient(180deg, #1a1d25, var(--bg));
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0 40px;
+}
+.topbar { display: flex; justify-content: flex-end; margin-bottom: 26px; }
+.lang-btn {
+  font: 700 14px "Noto Sans KR", sans-serif; color: var(--text); cursor: pointer;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px;
+}
+.lang-btn:hover { border-color: var(--gold); color: var(--gold); }
+.hero .tag { color: var(--gold); font-weight: 700; font-size: 14px; letter-spacing: .08em; }
+.hero h1 { font-size: clamp(44px, 9vw, 84px); margin: 4px 0 10px; transform: skewX(-6deg); color: #fff; text-shadow: 4px 4px 0 var(--red); }
+.hero p.lead { font-size: 18px; color: #d6d1c6; max-width: 740px; }
+.hero .ver { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+/* nav */
+nav.toc { position: sticky; top: 0; z-index: 10; background: rgba(17,19,24,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+nav.toc .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+nav.toc .wrap::-webkit-scrollbar { display: none; }
+nav.toc a { flex: none; text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+nav.toc a:hover { border-color: var(--gold); color: var(--gold); }
+nav.toc a.part { background: transparent; border-color: transparent; color: var(--gold); font-weight: 700; padding-left: 8px; padding-right: 2px; }
+
+/* parts */
+.part-head { padding: 56px 0 0; }
+.part-head .wrap { border-bottom: 2px solid var(--red); padding-bottom: 8px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.part-head b { font-family: "Black Han Sans", sans-serif; font-weight: 400; color: var(--red); font-size: 15px; letter-spacing: .1em; }
+.part-head span { font-family: "Black Han Sans", sans-serif; font-size: 26px; color: #fff; }
+section { padding: 36px 0 4px; }
+.sub { color: var(--muted); margin-bottom: 18px; }
+.num { color: var(--red); font-family: "Black Han Sans", sans-serif; margin-right: 8px; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 14px 0; }
+.panel > h3:first-child, .panel > h4:first-child { margin-top: 0; }
+.note { background: var(--bg2); border-left: 4px solid var(--gold); border-radius: 6px; padding: 12px 16px; margin: 14px 0; color: #ddd8cc; }
+.note.red { border-left-color: var(--red); }
+.grid { display: grid; gap: 12px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.g5 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.step b { display: block; font-family: "Black Han Sans", sans-serif; font-weight: 400; font-size: 19px; color: #fff; margin-bottom: 4px; }
+.step .k { color: var(--gold); font-family: "Black Han Sans", sans-serif; font-size: 15px; }
+.step p { margin: 0; color: #d6d1c6; font-size: 15px; }
+
+/* tables */
+.tbl { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+.tbl.narrow table { min-width: 0; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--panel2); font-weight: 700; color: #fff; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+td.c, th.c { text-align: center; }
+tr.hl td { background: rgba(240,192,64,.10) !important; }
+
+.dv { font-weight: 700; white-space: nowrap; }
+.dv.dust { color: var(--dust); }
+.dv.north { color: var(--north); }
+.dv.steam { color: var(--steam); }
+.rar { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 13px; font-weight: 700; color: #15171c; white-space: nowrap; }
+.rar.common { background: var(--common); }
+.rar.rare { background: var(--rare); }
+.rar.legend { background: var(--legend); }
+.rar.fate { background: var(--fate); }
+
+/* division cards */
+.div-card { border-radius: var(--radius); padding: 18px; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--c); }
+.div-card h3 { margin: 0 0 2px; color: var(--c); }
+.div-card .role { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+.div-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14.5px; }
+.div-card dt { color: var(--muted); }
+.div-card dd { margin: 0; }
+.div-card .rec { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14.5px; }
+
+/* reels */
+.hand { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; align-items: center; }
+.reel {
+  width: 40px; height: 54px; border-radius: 6px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: "Black Han Sans", sans-serif; font-size: 20px; font-style: normal;
+  background: #ebe4d3; color: #1b1d22;
+  border-bottom: 5px solid var(--c, #888);
+  box-shadow: 0 2px 0 rgba(0,0,0,.35);
+}
+.reel.dust { --c: var(--dust); }
+.reel.north { --c: var(--north); }
+.reel.steam { --c: var(--steam); }
+.reel.any { --c: #6b6f7a; }
+.reel.off { opacity: .35; }
+.key-row { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin: 6px 0 4px; }
+.key-row > span.small::before { display: none; }
+.key-row > span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); margin-right: 6px; }
+
+/* combo cards */
+.combo { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.combo.top { border-color: rgba(240,192,64,.55); }
+.combo .ch { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.combo .rk { font-family: "Black Han Sans", sans-serif; color: var(--red); font-size: 20px; }
+.combo .nm { font-family: "Black Han Sans", sans-serif; font-size: 22px; color: #fff; }
+.combo .alt { color: var(--muted); font-size: 13.5px; }
+.combo .pw { margin-left: auto; color: var(--gold); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.combo .cond { color: #d6d1c6; margin-bottom: 6px; }
+.combo .fx { font-size: 14.5px; margin-bottom: 8px; }
+.ex { display: grid; grid-template-columns: 54px 1fr; gap: 6px 10px; align-items: center; margin: 4px 0; }
+.ex .lb { font-size: 13px; font-weight: 700; text-align: center; border-radius: 4px; padding: 2px 0; }
+.ex .lb.ok { color: #0f1a12; background: var(--ok); }
+.ex .lb.no { color: #1d0f0d; background: var(--bad); }
+.ex .why { grid-column: 2; font-size: 13.5px; color: var(--muted); margin-top: -2px; }
+.combo .tip { font-size: 14px; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; color: #d6d1c6; }
+
+/* scale bars */
+.scale { display: grid; grid-template-columns: 110px 1fr 56px; gap: 8px 12px; align-items: center; font-size: 14.5px; margin: 10px 0; }
+.bar { height: 12px; background: var(--panel2); border-radius: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--gold); border-radius: 6px; }
+
+/* timeline */
+.tl { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 12px 0; }
+.tl div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.tl b { display: block; font-family: "Black Han Sans", sans-serif; font-weight: 400; font-size: 18px; color: #fff; }
+.tl span { color: var(--muted); font-size: 13.5px; }
+.tl em { font-style: normal; color: var(--gold); font-weight: 700; }
+
+/* effectors */
+.fxc { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.fxc .h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.fxc .h b { color: #fff; font-size: 16px; }
+.fxc .h span { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.fxc p { margin: 4px 0 0; font-size: 14.5px; color: #d6d1c6; }
+
+/* checker */
+.checker { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.slot { background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.slot .reel { width: 48px; height: 64px; font-size: 24px; }
+.slot select { width: 100%; font: 500 14px "Noto Sans KR", sans-serif; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 4px; }
+.divbtns { display: flex; gap: 4px; width: 100%; }
+.divbtns button { flex: 1; height: 26px; border-radius: 5px; border: 2px solid transparent; cursor: pointer; background: var(--c); opacity: .35; padding: 0; }
+.divbtns button.on { opacity: 1; border-color: #fff; }
+.presets { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+.presets button { font: 500 13.5px "Noto Sans KR", sans-serif; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.presets button:hover { border-color: var(--gold); color: var(--gold); }
+.result { margin-top: 16px; background: var(--bg2); border-radius: 8px; padding: 14px 16px; border-left: 4px solid var(--gold); }
+.result .rn { font-family: "Black Han Sans", sans-serif; font-size: 26px; color: #fff; }
+.result .rc { color: var(--muted); font-size: 14px; }
+.result .rs { margin-top: 8px; font-size: 15px; }
+.result .warn { color: var(--bad); font-weight: 700; margin-top: 8px; font-size: 14.5px; }
+
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 8px 0; }
+summary { cursor: pointer; font-weight: 700; color: #fff; }
+details p, details ul { margin-top: 10px; }
+
+footer { margin-top: 56px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  h2 { font-size: 26px; }
+  .scale { grid-template-columns: 84px 1fr 48px; }
+  .reel { width: 34px; height: 46px; font-size: 17px; }
+  .slots { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .slot { padding: 8px 3px; }
+  .slot .reel { width: 38px; height: 50px; font-size: 19px; }
+  .slot select { font-size: 12.5px; padding: 4px 1px; }
+  .ex { grid-template-columns: 46px 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar"><button class="lang-btn" id="langBtn" type="button">English</button></div>
+    <div class="tag">DYNAMITE BLUE · REELTAPE</div>
+    <h1><span class="ko">릴테이프 가이드</span><span class="en">Reel Tape Guide</span></h1>
+    <p class="lead">
+      <span class="ko">숫자와 디비전 무늬가 새겨진 릴 5장으로 덱을 짜서 아군 전체를 강화하는 시스템입니다. 포커와 비슷한 족보, 디비전 도감, 이펙터, 금고 숙련까지 순서대로 정리했습니다.</span>
+      <span class="en">Build a 5-card deck from Reels marked with numbers and division suits to power up the whole team. This guide covers poker-style hands, division Records, Effectors and Vault Mastery, in order.</span>
+    </p>
+    <div class="ver">
+      <span class="ko">1.0.13 기준 · 수치는 게임 내 정보 화면 기준이며 업데이트로 바뀔 수 있습니다.</span>
+      <span class="en">As of 1.0.13 · Values follow the in-game info screens and may change with updates.</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <div class="wrap">
+    <a class="part" href="#p1">1</a>
+    <a href="#summary"><span class="ko">개요</span><span class="en">Overview</span></a>
+    <a href="#division"><span class="ko">디비전</span><span class="en">Divisions</span></a>
+    <a class="part" href="#p2">2</a>
+    <a href="#rules"><span class="ko">덱 규칙</span><span class="en">Deck rules</span></a>
+    <a href="#hands"><span class="ko">족보 10종</span><span class="en">10 hands</span></a>
+    <a href="#checker"><span class="ko">족보 판별기</span><span class="en">Hand checker</span></a>
+    <a href="#decks"><span class="ko">추천 덱</span><span class="en">Deck goals</span></a>
+    <a class="part" href="#p3">3</a>
+    <a href="#vault"><span class="ko">금고와 숙련</span><span class="en">Vault & Mastery</span></a>
+    <a href="#reel"><span class="ko">릴 육성</span><span class="en">Reels</span></a>
+    <a href="#record"><span class="ko">도감</span><span class="en">Record</span></a>
+    <a href="#effector"><span class="ko">이펙터</span><span class="en">Effectors</span></a>
+    <a class="part" href="#p4">4</a>
+    <a href="#plan"><span class="ko">진행 순서</span><span class="en">Plan</span></a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= PART 1 ================= -->
+<div class="part-head" id="p1"><div class="wrap"><b>PART 1</b><span class="ko">기본</span><span class="en">Basics</span></div></div>
+
+<section id="summary">
+  <div class="wrap">
+    <h2><span class="num">01</span><span class="ko">릴테이프 개요</span><span class="en">Overview</span></h2>
+    <p class="sub"><span class="ko">릴테이프 효과는 세 가지가 더해져서 아군 전체에 적용됩니다.</span><span class="en">Three effects add up and apply to the whole team.</span></p>
+    <div class="grid g3">
+      <div class="step"><span class="k"><span class="ko">족보</span><span class="en">Hand</span></span><b><span class="ko">5장 덱의 족보</span><span class="en">Your 5-card hand</span></b><p><span class="ko">덱에 넣은 릴 5장이 만드는 족보 하나의 효과. 가장 큰 효과입니다.</span><span class="en">The bonus of the one hand your 5 deck Reels make. The largest effect.</span></p></div>
+      <div class="step"><span class="k"><span class="ko">도감</span><span class="en">Record</span></span><b><span class="ko">선호 디비전 도감</span><span class="en">Preferred division Record</span></b><p><span class="ko">선호 디비전 릴을 숫자별로 모으면 켜지는 효과. 보관함에 있기만 하면 됩니다.</span><span class="en">Turns on when you own every number of your preferred division. Reels only need to be in Storage.</span></p></div>
+      <div class="step"><span class="k"><span class="ko">이펙터</span><span class="en">Effector</span></span><b><span class="ko">덱 이펙터</span><span class="en">Deck Effectors</span></b><p><span class="ko">골드 금고부터 열리는 칸에 장착하는 전투 효과.</span><span class="en">Battle effects equipped in slots that open from the Gold Vault.</span></p></div>
+    </div>
+
+    <h3><span class="ko">기본 흐름</span><span class="en">The loop</span></h3>
+    <div class="grid g5">
+      <div class="step"><span class="k">1</span><b><span class="ko">디비전 선택</span><span class="en">Pick a division</span></b><p><span class="ko">선호 디비전 하나를 고릅니다.</span><span class="en">Choose one preferred division.</span></p></div>
+      <div class="step"><span class="k">2</span><b><span class="ko">금고 열기</span><span class="en">Open Vaults</span></b><p><span class="ko">금고 열쇠 1개로 금고 1개를 열어 릴을 얻습니다.</span><span class="en">One Vault Key opens one Vault for Reels.</span></p></div>
+      <div class="step"><span class="k">3</span><b><span class="ko">숙련 올리기</span><span class="en">Gain Mastery</span></b><p><span class="ko">숙련이 쌓이면 더 좋은 금고 단계가 열립니다.</span><span class="en">Mastery unlocks better Vault tiers.</span></p></div>
+      <div class="step"><span class="k">4</span><b><span class="ko">덱 짜기</span><span class="en">Build a deck</span></b><p><span class="ko">릴 5장으로 가장 좋은 족보를 맞춥니다.</span><span class="en">Make the best hand from 5 Reels.</span></p></div>
+      <div class="step"><span class="k">5</span><b><span class="ko">육성</span><span class="en">Upgrade</span></b><p><span class="ko">강화 · 라벨연마 · 리마스터로 릴을 키웁니다.</span><span class="en">Enhance, Label Polish and Remaster.</span></p></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:12px">
+      <div class="panel">
+        <h4><span class="ko">개방 조건과 열쇠</span><span class="en">Unlock and keys</span></h4>
+        <ul class="ko">
+          <li><strong>시그넷게임 어려움 7-10</strong> 클리어 시 개방, 처음 열면 금고 열쇠 30개 지급</li>
+          <li><strong>Code Crimson</strong> 등급 보상: B · A 등급 1개, S 등급 2개</li>
+          <li>상점: 데일리 금고 팩(열쇠 5, 일일 1회), 주간 금고 팩(열쇠 20 + 오라클 15, 주간 1회), 릴테이프 오픈 기념 팩(열쇠 30 + 오라클 40, 계정당 1회)</li>
+        </ul>
+        <ul class="en">
+          <li>Unlocks after clearing <strong>Signet Game Hard 7-10</strong>; 30 Vault Keys on first entry</li>
+          <li><strong>Code Crimson</strong> grade rewards: 1 key for B or A, 2 for S</li>
+          <li>Shop: Daily Vault Pack (5 keys, daily), Weekly Vault Pack (20 keys + 15 Oracle, weekly), Reeltape Opening Kit (30 keys + 40 Oracle, once per account)</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4><span class="ko">화면 구성</span><span class="en">Tabs</span></h4>
+        <ul class="ko">
+          <li><strong>금고</strong>: 금고 열기, 숙련, 일일 보급. 확률 칸을 누르면 금고 단계표</li>
+          <li><strong>보관함</strong>: 강화, 라벨연마, 리마스터, 분해, 잠금 (최대 500장)</li>
+          <li><strong>덱</strong>: 릴 5장 + 이펙터 장착. 위쪽 족보 띠를 누르면 족보 표</li>
+          <li><strong>디비전</strong>: 디비전 정보, 상성, 선호 디비전 변경</li>
+        </ul>
+        <ul class="en">
+          <li><strong>Vault</strong>: open Vaults, Mastery, Daily Supply. Tap the odds panel for the tier table</li>
+          <li><strong>Storage</strong>: Enhance, Label Polish, Remaster, Salvage, Lock (500 Reels max)</li>
+          <li><strong>Deck</strong>: 5 Reels + Effectors. Tap the hand bar for the hand table</li>
+          <li><strong>Division</strong>: info, matchups, change preferred division</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="division">
+  <div class="wrap">
+    <h2><span class="num">02</span><span class="ko">디비전 고르기</span><span class="en">Choosing a division</span></h2>
+    <p class="sub"><span class="ko">디비전은 카드의 무늬 역할을 합니다. 선호 디비전이 정하는 것은 <strong>도감 효과</strong>뿐입니다.</span><span class="en">Divisions work like card suits. Your preferred division only decides your <strong>Record effect</strong>.</span></p>
+
+    <div class="grid g3">
+      <div class="div-card" style="--c:var(--dust)">
+        <h3><span class="ko">더스트 레드</span><span class="en">Dust Red</span></h3>
+        <div class="role"><span class="ko">공격 · 처치 연쇄 · 치명 / 무늬: 삼각</span><span class="en">Attack · Kill Chain · Crit / Suit: triangle</span></div>
+        <dl>
+          <dt><span class="ko">도감 효과</span><span class="en">Record</span></dt><dd><span class="ko">공격력</span><span class="en">ATK</span></dd>
+          <dt><span class="ko">처음 잘 나오는 숫자</span><span class="en">Early numbers</span></dt><dd>A~3</dd>
+          <dt><span class="ko">전용 이펙터</span><span class="en">Effectors</span></dt><dd><span class="ko">핀 차지 외 3</span><span class="en">Pin Charge +3</span></dd>
+          <dt><span class="ko">상성</span><span class="en">Matchups</span></dt><dd><span class="ko">유리</span><span class="en">Strong</span>: <span class="dv steam"><span class="ko">스팀</span><span class="en">Steam</span></span> · <span class="ko">불리</span><span class="en">Weak</span>: <span class="dv north"><span class="ko">노던</span><span class="en">Northern</span></span></dd>
+        </dl>
+        <div class="rec"><span class="ko"><strong>추천:</strong> 점수와 피해량이 중요한 콘텐츠(코드 트라이얼, Code Crimson 등). 공격력을 직접 올리는 디비전은 더스트 레드 하나입니다.</span><span class="en"><strong>Best for</strong> score and damage content (Code Trial, Code Crimson). The only division that adds ATK.</span></div>
+      </div>
+      <div class="div-card" style="--c:var(--north)">
+        <h3><span class="ko">노던 콜드체인</span><span class="en">Northern Coldchain</span></h3>
+        <div class="role"><span class="ko">방어 · 버팀 · 누적 / 무늬: 육각</span><span class="en">Defense · Endure · Stack / Suit: hexagon</span></div>
+        <dl>
+          <dt><span class="ko">도감 효과</span><span class="en">Record</span></dt><dd><span class="ko">방어력</span><span class="en">DEF</span></dd>
+          <dt><span class="ko">처음 잘 나오는 숫자</span><span class="en">Early numbers</span></dt><dd>10~K</dd>
+          <dt><span class="ko">전용 이펙터</span><span class="en">Effectors</span></dt><dd><span class="ko">프로스트 앵커 외 3</span><span class="en">Frost Anchor +3</span></dd>
+          <dt><span class="ko">상성</span><span class="en">Matchups</span></dt><dd><span class="ko">유리</span><span class="en">Strong</span>: <span class="dv dust"><span class="ko">더스트</span><span class="en">Dust</span></span> · <span class="ko">불리</span><span class="en">Weak</span>: <span class="dv steam"><span class="ko">스팀</span><span class="en">Steam</span></span></dd>
+        </dl>
+        <div class="rec"><span class="ko"><strong>추천:</strong> 오래 버텨야 하는 전투, 생존이 부족한 덱. 치명타와 처치 연쇄를 막아 공격형 상대를 견제합니다.</span><span class="en"><strong>Best for</strong> long fights and teams that need survival. Blunts crits and kill chains.</span></div>
+      </div>
+      <div class="div-card" style="--c:var(--steam)">
+        <h3><span class="ko">스팀 앤 코일 커먼즈</span><span class="en">Steam &amp; Coil Commons</span></h3>
+        <div class="role"><span class="ko">체력 · 회복 · CC / 무늬: 고리</span><span class="en">HP · Recovery · CC / Suit: ring</span></div>
+        <dl>
+          <dt><span class="ko">도감 효과</span><span class="en">Record</span></dt><dd><span class="ko">체력</span><span class="en">HP</span></dd>
+          <dt><span class="ko">처음 잘 나오는 숫자</span><span class="en">Early numbers</span></dt><dd>4~6</dd>
+          <dt><span class="ko">전용 이펙터</span><span class="en">Effectors</span></dt><dd><span class="ko">밸브 버스트 외 3</span><span class="en">Valve Burst +3</span></dd>
+          <dt><span class="ko">상성</span><span class="en">Matchups</span></dt><dd><span class="ko">유리</span><span class="en">Strong</span>: <span class="dv north"><span class="ko">노던</span><span class="en">Northern</span></span> · <span class="ko">불리</span><span class="en">Weak</span>: <span class="dv dust"><span class="ko">더스트</span><span class="en">Dust</span></span></dd>
+        </dl>
+        <div class="rec"><span class="ko"><strong>추천:</strong> 회복과 기절로 흐름을 끊는 지원형. CC 해제, 주기적 회복 이펙터가 있습니다.</span><span class="en"><strong>Best for</strong> support play with healing and stuns. Has CC removal and periodic healing.</span></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="ko"><strong>선호 디비전은 바꿀 수 있습니다.</strong> 디비전 탭에서 변경하면 <strong>다음 날 05:00</strong>부터 적용됩니다. 바뀌는 것은 도감 효과뿐이고 숙련 · 금고 단계 · 릴 · 이펙터 · 덱은 그대로입니다. 금고는 세 디비전 모두 열 수 있고, 숙련은 디비전마다 따로 쌓입니다.</span>
+      <span class="en"><strong>You can change it later.</strong> A change in the Division tab applies from <strong>05:00 the next day</strong>. Only the Record effect changes; Mastery, Vault tiers, Reels, Effectors and the deck stay. All three divisions' Vaults can be opened, and Mastery is tracked per division.</span>
+    </div>
+
+    <h3><span class="ko">상성</span><span class="en">Matchups</span></h3>
+    <p><span class="ko">세 디비전은 가위바위보 관계입니다. 각 디비전의 전설 도감 효과가 유리한 상대의 핵심을 약하게 만듭니다.</span><span class="en">Rock-paper-scissors. Each division's Legend Record weakens the core of the division it beats.</span></p>
+    <div class="tbl"><table>
+      <thead><tr><th><span class="ko">디비전</span><span class="en">Division</span></th><th><span class="ko">유리</span><span class="en">Strong vs</span></th><th><span class="ko">견제 방식 (전설 도감)</span><span class="en">How (Legend Record)</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="dv dust"><span class="ko">더스트 레드</span><span class="en">Dust Red</span></span></td><td><span class="dv steam"><span class="ko">스팀</span><span class="en">Steam</span></span></td><td><span class="ko">파쇄: 치명타를 맞은 적의 회복 · 정화 30% 감소 (2턴) → 스팀의 회복 견제</span><span class="en">Shatter: enemies hit by a crit get 30% less recovery and cleanse for 2 turns → counters Steam healing</span></td></tr>
+        <tr><td><span class="dv north"><span class="ko">노던 콜드체인</span><span class="en">Northern Coldchain</span></span></td><td><span class="dv dust"><span class="ko">더스트</span><span class="en">Dust</span></span></td><td><span class="ko">경화: 아군에게 들어오는 치명타 · 처치 연쇄 효과 50% 감소 → 더스트 견제</span><span class="en">Harden: crits and kill-chain effects against allies reduced by 50% → counters Dust</span></td></tr>
+        <tr><td><span class="dv steam"><span class="ko">스팀 앤 코일</span><span class="en">Steam &amp; Coil</span></span></td><td><span class="dv north"><span class="ko">노던</span><span class="en">Northern</span></span></td><td><span class="ko">장막: 턴 시작마다 적이 쌓은 중첩 효과 40% 감소 → 노던의 누적 견제</span><span class="en">Veil: enemy stacking effects reduced by 40% at each turn start → counters Northern stacks</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ================= PART 2 ================= -->
+<div class="part-head" id="p2"><div class="wrap"><b>PART 2</b><span class="ko">덱과 족보</span><span class="en">Deck and hands</span></div></div>
+
+<section id="rules">
+  <div class="wrap">
+    <h2><span class="num">03</span><span class="ko">덱 규칙</span><span class="en">Deck rules</span></h2>
+    <p class="sub"><span class="ko">포커 족보와 거의 같습니다. 숫자는 A, 2~10, J, Q, K의 13종, 무늬는 세 디비전입니다.</span><span class="en">Almost the same as poker. 13 numbers (A, 2-10, J, Q, K), and the three divisions are the suits.</span></p>
+    <div class="grid g2">
+      <div class="panel">
+        <h4><span class="ko">꼭 알아야 할 5가지</span><span class="en">Five rules</span></h4>
+        <ol class="ko">
+          <li>덱은 <strong>릴 5장</strong>입니다.</li>
+          <li>성립한 족보 중 <strong>전투력이 가장 높은 하나</strong>만 적용됩니다. 덱 화면 위 족보 띠에 표시됩니다.</li>
+          <li><strong>같은 릴은 2장까지.</strong> 같은 디비전의 같은 숫자가 같은 릴입니다. 그래서 같은 숫자 3장 이상은 두 디비전 이상이 필요합니다.</li>
+          <li><strong>A는 양쪽 끝</strong>에 이어집니다. 10-J-Q-K-A도, A-2-3-4-5도 숫자 5개가 이어진 것으로 칩니다.</li>
+          <li>족보 효과는 덱 5장의 <strong>레어도 합에 비례</strong>합니다 (아래 참고).</li>
+        </ol>
+        <ol class="en">
+          <li>A deck is <strong>5 Reels</strong>.</li>
+          <li>Only the <strong>one hand with the highest Power</strong> applies. It shows in the hand bar on the Deck screen.</li>
+          <li><strong>Up to 2 of the same Reel.</strong> Same division + same number = same Reel, so 3 or more of a number needs at least two divisions.</li>
+          <li><strong>A connects at both ends</strong>: 10-J-Q-K-A and A-2-3-4-5 both count as 5 in a row.</li>
+          <li>Hand bonuses <strong>scale with the deck's total rarity</strong> (below).</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h4><span class="ko">레어도와 족보 효과</span><span class="en">Rarity and hand strength</span></h4>
+        <p><span class="ko">족보 표의 수치는 <strong>운명 5장</strong> 기준입니다. 릴마다 족보 점수가 있고(일반 1 · 희귀 2 · 전설 3 · 운명 4), 5장 합계 ÷ 20만큼 적용됩니다.</span><span class="en">Hand table values assume <strong>5 Fate Reels</strong>. Each Reel has Hand Points (Common 1, Rare 2, Legend 3, Fate 4); you get the 5-card total ÷ 20.</span></p>
+        <div class="scale">
+          <span><span class="ko">일반 5장</span><span class="en">5 Common</span></span><div class="bar"><i style="width:25%"></i></div><b>25%</b>
+          <span><span class="ko">희귀 5장</span><span class="en">5 Rare</span></span><div class="bar"><i style="width:50%"></i></div><b>50%</b>
+          <span><span class="ko">전설 5장</span><span class="en">5 Legend</span></span><div class="bar"><i style="width:75%"></i></div><b>75%</b>
+          <span><span class="ko">운명 5장</span><span class="en">5 Fate</span></span><div class="bar"><i style="width:100%"></i></div><b>100%</b>
+        </div>
+        <p class="small"><span class="ko">예: 일반 3장 + 희귀 2장 = 3 + 4 = 7점 → 표 값의 35%.</span><span class="en">Example: 3 Common + 2 Rare = 3 + 4 = 7 points → 35% of the table value.</span></p>
+      </div>
+    </div>
+    <div class="note">
+      <span class="ko"><strong>핵심:</strong> 더 높은 족보를 맞추는 것만큼, <strong>같은 족보를 더 높은 레어도 릴로 바꾸는 것</strong>이 중요합니다. 일반 5장 결전 기록보다 전설 5장 작전 일지가 공격력은 비슷하고 방어력 · 체력은 훨씬 높습니다.</span>
+      <span class="en"><strong>Key point:</strong> upgrading the <strong>same hand to rarer Reels</strong> matters as much as reaching a higher hand. A 5-Legend Operation Log gives about the same ATK as a 5-Common Showdown Record, plus far more DEF and HP.</span>
+    </div>
+  </div>
+</section>
+
+<section id="hands">
+  <div class="wrap">
+    <h2><span class="num">04</span><span class="ko">족보 10종 설명과 예시</span><span class="en">The 10 hands, with examples</span></h2>
+    <p class="sub"><span class="ko">낮은 족보부터 높은 족보 순서입니다. 효과는 운명 5장 기준 값입니다.</span><span class="en">From lowest to highest. Bonuses are 5-Fate values.</span></p>
+    <div class="key-row"><span style="--c:var(--dust)"><span class="ko">더스트</span><span class="en">Dust</span></span><span style="--c:var(--north)"><span class="ko">노던</span><span class="en">Northern</span></span><span style="--c:var(--steam)"><span class="ko">스팀</span><span class="en">Steam</span></span><span style="--c:#6b6f7a"><span class="ko">디비전 무관</span><span class="en">any division</span></span></div>
+
+    <div class="grid g2">
+
+      <div class="combo">
+        <div class="ch"><span class="rk">1</span><span class="nm"><span class="ko">이중 기록</span><span class="en">Double Record</span></span><span class="alt"><span class="ko">원 페어</span><span class="en">pair</span></span><span class="pw"><span class="ko">전투력</span><span class="en">Power</span> +1%</span></div>
+        <div class="cond"><span class="ko">같은 숫자 2장. 나머지 3장은 아무거나.</span><span class="en">Two of the same number. The other three can be anything.</span></div>
+        <div class="fx"><span class="ko">공격력 +0.6%</span><span class="en">ATK +0.6%</span></div>
+        <div class="ex"><span class="lb ok">O</span><div class="hand"><i class="reel dust">7</i><i class="reel north">7</i><i class="reel any off">2</i><i class="reel any off">9</i><i class="reel any off">K</i></div></div>
+        <div class="tip"><span class="ko">가장 쉽게 맞추는 족보. 처음 덱이 "족보 없음"이면 같은 숫자 2장부터 넣으세요. 같은 디비전 같은 숫자 2장도 됩니다.</span><span class="en">The easiest hand. If your deck says "No Hand", start by adding two of a number. Two copies of the same Reel also work.</span></div>
+      </div>
+
+      <div class="combo">
+        <div class="ch"><span class="rk">2</span><span class="nm"><span class="ko">두 교전</span><span class="en">Two Engagements</span></span><span class="alt"><span class="ko">투 페어</span><span class="en">two pair</span></span><span class="pw"><span class="ko">전투력</span><span class="en">Power</span> +1.2%</span></div>
+        <div class="cond"><span class="ko">같은 숫자 2장이 두 쌍.</span><span class="en">Two different pairs.</span></div>
+        <div class="fx"><span class="ko">방어력 +1% / 체력 +0.6%</span><span class="en">DEF +1% / HP +0.6%</span></div>
+        <div class="ex"><span class="lb ok">O</span><div class="hand"><i class="reel any">7</i><i class="reel any">7</i><i class="reel any">4</i><i class="reel any">4</i><i class="reel any off">J</i></div></div>
+        <div class="ex"><span class="lb no">X</span><div class="hand"><i class="reel any">7</i><i class="reel any">7</i><i class="reel any">7</i><i class="reel any">4</i><i class="reel any">4</i></div><div class="why"><span class="ko">7이 3장이면 두 교전이 아니라 더 높은 협공이 됩니다.</span><span class="en">Three 7s make the higher Pincer Attack instead.</span></div></div>
+        <div class="tip"><span class="ko">공격력이 없어서 피해량 목적이라면 이중 기록과 큰 차이가 없습니다.</span><span class="en">No ATK, so for damage it is barely better than Double Record.</span></div>
+      </div>
+
+      <div class="combo">
+        <div class="ch"><span class="rk">3</span><span class="nm"><span class="ko">삼중 기록</span><span class="en">Triple Record</span></span><span class="alt"><span class="ko">트리플</span><span class="en">three of a kind</span></span><span class="pw"><span class="ko">전투력</span><span class="en">Power</span> +1.4%</span></div>
+        <div class="cond"><span class="ko">같은 숫자 3장. 같은 릴은 2장까지라 두 디비전 이상이 필요합니다.</span><span class="en">Three of a number. Since a Reel is limited to 2 copies, you need two divisions or more.</span></div>
+        <div class="fx"><span class="ko">체력 +1.3%</span><span class="en">HP +1.3%</span></div>
+        <div class="ex"><span class="lb ok">O</span><div class="hand"><i class="reel dust">9</i><i class="reel dust">9</i><i class="reel north">9</i><i class="reel any off">2</i><i class="reel any off">5</i></div></div>
+        <div class="ex"><span class="lb no">X</span><div class="hand"><i class="reel dust">9</i><i class="reel dust">9</i><i class="reel dust">9</i></div><div class="why"><span class="ko">더스트 9를 3장 넣을 수 없습니다 (같은 릴 2장 제한).</span><span class="en">Three Dust 9s can't go in (2-copy limit).</span></div></div>
+      </div>
+
+      <div class="combo">
+        <div class="ch"><span class="rk">4</span><span class="nm"><span class="ko">연속 교전</span><span class="en">Chain Engagement</span></span><span class="alt"><span class="ko">스트레이트</span><span class="en">straight</span></span><span class="pw"><span class="ko">전투력</span><span class="en">Power</span> +1.7%</span></div>
+        <div class="cond"><span class="ko">숫자 5개가 이어짐. 디비전은 섞여도 됩니다.</span><span class="en">Five numbers in a row. Divisions can be mixed.</span></div>
+        <div class="fx"><span class="ko">공격력 +0.6% / 치명 확률 +0.6%</span><span class="en">ATK +0.6% / Crit Rate +0.6%</span></div>
+        <div class="ex"><span class="lb ok">O</span><div class="hand"><i class="reel dust">3</i><i class="reel north">4</i><i class="reel steam">5</i><i class="reel dust">6</i><i class="reel north">7</i></div></div>
+        <div class="ex"><span class="lb ok">O</span><div class="hand"><i class="reel steam">A</i><i class="reel dust">2</i><i class="reel dust">3</i><i class="reel north">4</i><i class="reel dust">5</i></div><div class="why"><span class="ko">A는 2 앞에도 이어집니다.</span><span class="en">A also connects below 2.</span></div></div>
+        <div class="ex"><span class="lb no">X</span><div class="hand"><i class="reel any">3</i><i class="reel any">4</i><i class="reel any">5</i><i class="reel any">6</i><i class="reel any">8</i></div><div class="why"><span class="ko">7이 빠져서 이어지지 않습니다.</span><span class="en">Missing the 7, so not in a row.</span></div></div>
+        <div class="tip"><span class="ko">공격력과 치명 확률을 같이 주는 첫 족보. 디비전을 가리지 않아 초반 피해량 덱으로 좋습니다.</span><span class="en">The first hand with both ATK and crit. Any divisions, so a good early damage deck.</span></div>
+      </div>
+
+      <div class="combo">
+        <div class="ch"><span class="rk">5</span><span class="nm"><span class="ko">단독 작전</span><span class="en">Solo Operation</span></span><span class="alt"><span class="ko">플러시</span><span class="en">flush</span></span><span class="pw"><span class="ko">전투력</span><span class="en">Power</span> +1.9%</span></div>
+        <div class="cond"><span class="ko">5장 모두 같은 디비전. 숫자는 상관없습니다.</span><span class="en">All 5 from the same division. Numbers don't matter.</span></div>
+        <div class="fx"><span class="ko">공격력 +0.4% / 방어력 +0.9% / 체력 +0.5%</span><span class="en">ATK +0.4% / DEF +0.9% / HP +0.5%</span></div>
+        <div class="ex"><span class="lb ok">O</span><div class="hand"><i class="reel dust">2</i><i class="reel dust">5</i><i class="reel dust">8</i><i class="reel dust">J</i><i class="reel dust">K</i></div></div>
+        <div class="ex"><span class="lb no">X</span><div class="hand"><i class="reel dust">2</i><i class="reel dust">5</i><i class="reel dust">8</i><i class="reel dust">J</i><i class="reel north">K</i></div><div class="why"><span class="ko">한 장이 다른 디비전입니다.</span><span class="en">One Reel is from another division.</span></div></div>
+        <div class="tip"><span class="ko">한 디비전 금고만 열면 자연스럽게 됩니다. 공격력 비중은 낮습니다.</span><span class="en">Comes naturally from opening one division's Vault. Low ATK share.</span></div>
+      </div>
+
+      <div class="combo">
+        <div class="ch"><span class="rk">6</span><span class="nm"><span class="ko">협공</span><span class="en">Pincer Attack</span></span><span class="alt"><span class="ko">풀하우스</span><span class="en">full house</span></span><span class="pw"><span class="ko">전투력</span><span class="en">Power</span> +2.1%</span></div>
+        <div class="cond"><span class="ko">같은 숫자 3장 + 같은 숫자 2장.</span><span class="en">Three of one number + two of another.</span></div>
+        <div class="fx"><span class="ko">방어력 +1.7% / 체력 +0.9%</span><span class="en">DEF +1.7% / HP +0.9%</span></div>
+        <div class="ex"><span class="lb ok">O</span><div class="hand"><i class="reel dust">8</i><i class="reel dust">8</i><i class="reel north">8</i><i class="reel steam">3</i><i class="reel steam">3</i></div></div>
+        <div class="tip"><span class="ko">생존용 족보. 3장 쪽은 두 디비전 이상이 필요합니다.</span><span class="en">A survival hand. The three-card part needs two divisions or more.</span></div>
+      </div>
+
+      <div class="combo">
+        <div class="ch"><span class="rk">7</span><span class="nm"><span class="ko">사중 기록</span><span class="en">Quad Record</span></span><span class="alt"><span class="ko">포카드</span><span class="en">four of a kind</span></span><span class="pw"><span class="ko">전투력</span><span class="en">Power</span> +2.3%</span></div>
+        <div class="cond"><span class="ko">같은 숫자 4장. 디비전 2개에서 2장씩, 또는 3개 디비전에서.</span><span class="en">Four of a number: 2 each from two divisions, or spread across three.</span></div>
+        <div class="fx"><span class="ko">공격력 +1% / 치명 확률 +0.4%</span><span class="en">ATK +1% / Crit Rate +0.4%</span></div>
+        <div class="ex"><span class="lb ok">O</span><div class="hand"><i class="reel dust">Q</i><i class="reel dust">Q</i><i class="reel north">Q</i><i class="reel north">Q</i><i class="reel any off">4</i></div></div>
+        <div class="tip"><span class="ko">공격력만 보면 결전 기록과 같은 +1%. 같은 숫자를 여러 디비전에서 모아야 합니다.</span><span class="en">Same +1% ATK as Showdown Record. Needs one number from several divisions.</span></div>
+      </div>
+
+      <div class="combo">
+        <div class="ch"><span class="rk">8</span><span class="nm"><span class="ko">작전 일지</span><span class="en">Operation Log</span></span><span class="alt"><span class="ko">스트레이트 플러시</span><span class="en">straight flush</span></span><span class="pw"><span class="ko">전투력</span><span class="en">Power</span> +2.6%</span></div>
+        <div class="cond"><span class="ko">같은 디비전 + 숫자 5개가 이어짐.</span><span class="en">Same division + five numbers in a row.</span></div>
+        <div class="fx"><span class="ko">공격력 +0.6% / 방어력 +1.5% / 체력 +0.7%</span><span class="en">ATK +0.6% / DEF +1.5% / HP +0.7%</span></div>
+        <div class="ex"><span class="lb ok">O</span><div class="hand"><i class="reel dust">5</i><i class="reel dust">6</i><i class="reel dust">7</i><i class="reel dust">8</i><i class="reel dust">9</i></div></div>
+        <div class="ex"><span class="lb ok">O</span><div class="hand"><i class="reel dust">A</i><i class="reel dust">2</i><i class="reel dust">3</i><i class="reel dust">4</i><i class="reel dust">5</i></div><div class="why"><span class="ko">초반 추천. 더스트 아이언 금고는 A~3이 자주 나옵니다.</span><span class="en">Great early. Dust's Iron Vault favors A-3.</span></div></div>
+        <div class="ex"><span class="lb no">X</span><div class="hand"><i class="reel dust">5</i><i class="reel dust">6</i><i class="reel north">7</i><i class="reel dust">8</i><i class="reel dust">9</i></div><div class="why"><span class="ko">디비전이 섞이면 연속 교전(4위)으로 떨어집니다.</span><span class="en">Mixed divisions drop it to Chain Engagement (#4).</span></div></div>
+        <div class="tip"><span class="ko">플래티넘 이상 금고는 A~10이 85%라, 전설 · 운명 릴로 맞추기 가장 현실적인 상위 족보입니다.</span><span class="en">Platinum+ Vaults roll A-10 85% of the time, so this is the most realistic top hand with Legend and Fate Reels.</span></div>
+      </div>
+
+      <div class="combo top">
+        <div class="ch"><span class="rk">9</span><span class="nm"><span class="ko">결전 기록</span><span class="en">Showdown Record</span></span><span class="alt"><span class="ko">로열 플러시</span><span class="en">royal flush</span></span><span class="pw"><span class="ko">전투력</span><span class="en">Power</span> +2.8%</span></div>
+        <div class="cond"><span class="ko">같은 디비전 10 J Q K A.</span><span class="en">Same division 10 J Q K A.</span></div>
+        <div class="fx"><strong><span class="ko">공격력 +1% / 치명 확률 +1%</span><span class="en">ATK +1% / Crit Rate +1%</span></strong></div>
+        <div class="ex"><span class="lb ok">O</span><div class="hand"><i class="reel dust">10</i><i class="reel dust">J</i><i class="reel dust">Q</i><i class="reel dust">K</i><i class="reel dust">A</i></div></div>
+        <div class="ex"><span class="lb no">X</span><div class="hand"><i class="reel dust">10</i><i class="reel dust">J</i><i class="reel north">Q</i><i class="reel dust">K</i><i class="reel dust">A</i></div><div class="why"><span class="ko">디비전이 섞이면 연속 교전(4위)입니다.</span><span class="en">Mixed divisions make only Chain Engagement (#4).</span></div></div>
+        <div class="tip"><span class="ko"><strong>피해량 최고 족보.</strong> 공격력과 치명 확률만 올립니다. 어느 디비전이든 한 디비전으로 맞추면 됩니다. 더스트는 골드 금고, 노던은 아이언 금고, 스팀은 실버 금고에서 10~K가 자주 나옵니다.</span><span class="en"><strong>The best damage hand.</strong> Pure ATK and crit. Any single division works. 10-K roll often in Dust's Gold, Northern's Iron and Steam's Silver Vaults.</span></div>
+      </div>
+
+      <div class="combo">
+        <div class="ch"><span class="rk">10</span><span class="nm"><span class="ko">연합 작전</span><span class="en">Joint Operation</span></span><span class="alt"><span class="ko">파이브 카드</span><span class="en">five of a kind</span></span><span class="pw"><span class="ko">전투력</span><span class="en">Power</span> +3%</span></div>
+        <div class="cond"><span class="ko">같은 숫자 5장 (세 디비전).</span><span class="en">Five of the same number (three divisions).</span></div>
+        <div class="fx"><span class="ko">공격력 +0.8% / 방어력 +1.7% / 체력 +0.9%</span><span class="en">ATK +0.8% / DEF +1.7% / HP +0.9%</span></div>
+        <div class="ex"><span class="lb ok">O</span><div class="hand"><i class="reel dust">6</i><i class="reel dust">6</i><i class="reel north">6</i><i class="reel north">6</i><i class="reel steam">6</i></div></div>
+        <div class="ex"><span class="lb no">X</span><div class="hand"><i class="reel dust">6</i><i class="reel dust">6</i><i class="reel north">6</i><i class="reel north">6</i></div><div class="why"><span class="ko">두 디비전만으로는 4장이 최대입니다. 세 번째 디비전의 6이 필요합니다.</span><span class="en">Two divisions cap at 4 copies. You need a 6 from the third division.</span></div></div>
+        <div class="tip"><span class="ko">전투력 1위. 세 디비전 금고를 모두 열어야 해서 가장 오래 걸립니다.</span><span class="en">Highest Power. Needs all three divisions' Vaults, so it takes the longest.</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="checker">
+  <div class="wrap">
+    <h2><span class="num">05</span><span class="ko">족보 판별기</span><span class="en">Hand checker</span></h2>
+    <p class="sub"><span class="ko">릴 5장의 숫자 · 디비전 · 레어도를 고르면 어떤 족보가 되는지, 실제 효과가 얼마인지 계산합니다.</span><span class="en">Pick number, division and rarity for 5 Reels to see the hand and its actual bonus.</span></p>
+    <div class="checker">
+      <div class="presets" id="presets"></div>
+      <div class="key-row" style="margin-bottom:10px"><span style="--c:var(--dust)"><span class="ko">더스트</span><span class="en">Dust</span></span><span style="--c:var(--north)"><span class="ko">노던</span><span class="en">Northern</span></span><span style="--c:var(--steam)"><span class="ko">스팀</span><span class="en">Steam</span></span><span class="small" style="margin-left:auto"><span class="ko">숫자 · 디비전 · 레어도 순서</span><span class="en">number · division · rarity</span></span></div>
+      <div class="slots" id="slots"></div>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+</section>
+
+<section id="decks">
+  <div class="wrap">
+    <h2><span class="num">06</span><span class="ko">목표별 추천 덱</span><span class="en">Decks by goal</span></h2>
+    <div class="grid g2">
+      <div class="panel">
+        <h4><span class="ko">초반 (아이언 · 브론즈)</span><span class="en">Early (Iron, Bronze)</span></h4>
+        <div class="hand"><i class="reel dust">A</i><i class="reel dust">2</i><i class="reel dust">3</i><i class="reel dust">4</i><i class="reel dust">5</i></div>
+        <p><span class="ko"><strong>작전 일지.</strong> 한 디비전의 A~5. 아직 없다면 이중 기록 → 연속 교전 순서로 올라가면 됩니다.</span><span class="en"><strong>Operation Log</strong> with one division's A-5. Until then, step up from Double Record to Chain Engagement.</span></p>
+      </div>
+      <div class="panel">
+        <h4><span class="ko">피해량 (코드 트라이얼 · Code Crimson)</span><span class="en">Damage (Code Trial, Code Crimson)</span></h4>
+        <div class="hand"><i class="reel dust">10</i><i class="reel dust">J</i><i class="reel dust">Q</i><i class="reel dust">K</i><i class="reel dust">A</i></div>
+        <p><span class="ko"><strong>결전 기록.</strong> 차선은 사중 기록(공격력 +1%), 그다음 연속 교전.</span><span class="en"><strong>Showdown Record.</strong> Next best: Quad Record (ATK +1%), then Chain Engagement.</span></p>
+      </div>
+      <div class="panel">
+        <h4><span class="ko">종합 전투력</span><span class="en">Overall Power</span></h4>
+        <div class="hand"><i class="reel dust">6</i><i class="reel dust">6</i><i class="reel north">6</i><i class="reel north">6</i><i class="reel steam">6</i></div>
+        <p><span class="ko"><strong>연합 작전.</strong> 세 디비전에서 같은 숫자를 모아야 합니다.</span><span class="en"><strong>Joint Operation.</strong> Collect one number from all three divisions.</span></p>
+      </div>
+      <div class="panel">
+        <h4><span class="ko">높은 레어도 (플래티넘 이상)</span><span class="en">High rarity (Platinum+)</span></h4>
+        <div class="hand"><i class="reel dust">4</i><i class="reel dust">5</i><i class="reel dust">6</i><i class="reel dust">7</i><i class="reel dust">8</i></div>
+        <p><span class="ko"><strong>작전 일지.</strong> A~10이 85%라 J · Q · K 전설 · 운명 릴은 드뭅니다. 골드 단계에서 모은 J · Q · K로 결전 기록을 유지하거나, A~10 안의 작전 일지를 높은 레어도로 맞추는 것을 비교하세요.</span><span class="en"><strong>Operation Log.</strong> A-10 is 85%, so Legend/Fate J, Q, K are rare. Compare keeping Showdown Record with J, Q, K from the Gold tier against a high-rarity Operation Log within A-10.</span></p>
+      </div>
+    </div>
+
+    <h3><span class="ko">덱 합계 읽는 법</span><span class="en">Reading the Deck Total</span></h3>
+    <p><span class="ko">덱 화면 왼쪽 효과 탭의 <strong>덱 합계</strong>는 세 가지를 더한 값입니다.</span><span class="en">The <strong>Deck Total</strong> on the Deck screen's Effects tab adds three things.</span></p>
+    <ul class="ko">
+      <li>덱 릴 5장의 주 능력치와 라벨 (예: 공격력 +0.2%, 치명 확률, 관통력, 효과 적중)</li>
+      <li>족보 효과 (레어도 합에 비례)</li>
+      <li>선호 디비전 도감 효과 (13종 완성한 줄만)</li>
+    </ul>
+    <ul class="en">
+      <li>Each deck Reel's main stat and labels (e.g. ATK +0.2%, Crit Rate, Penetration, Effect Hit)</li>
+      <li>The hand bonus (scaled by rarity)</li>
+      <li>Preferred-division Record effects (completed rows only)</li>
+    </ul>
+    <p class="small"><span class="ko">예: 일반 릴 5장 작전 일지의 족보 부분은 공격력 약 +0.15% · 방어력 +0.4% · 체력 +0.2%이고, 나머지는 릴 자체 능력치에서 옵니다.</span><span class="en">Example: with 5 Common Reels, Operation Log itself adds about ATK +0.15%, DEF +0.4%, HP +0.2%; the rest comes from the Reels' own stats.</span></p>
+  </div>
+</section>
+
+<!-- ================= PART 3 ================= -->
+<div class="part-head" id="p3"><div class="wrap"><b>PART 3</b><span class="ko">성장</span><span class="en">Progression</span></div></div>
+
+<section id="vault">
+  <div class="wrap">
+    <h2><span class="num">07</span><span class="ko">금고와 숙련</span><span class="en">Vaults and Mastery</span></h2>
+    <div class="grid g2">
+      <div class="panel">
+        <h4><span class="ko">숙련 규칙</span><span class="en">Mastery rules</span></h4>
+        <ul class="ko">
+          <li>금고 1개 = 숙련 1</li>
+          <li><strong>하루 첫 10개는 숙련 ×3</strong> (10개로 30)</li>
+          <li>일일 보급: 숙련 +20</li>
+          <li>새 단계에 처음 들어가면 이펙터 1개</li>
+          <li>숙련은 디비전마다 따로</li>
+        </ul>
+        <ul class="en">
+          <li>1 Vault = 1 Mastery</li>
+          <li><strong>First 10 each day: Mastery ×3</strong> (30 for 10)</li>
+          <li>Daily Supply: Mastery +20</li>
+          <li>First time reaching a tier = 1 Effector</li>
+          <li>Mastery is per division</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4><span class="ko">하루 루틴</span><span class="en">Daily routine</span></h4>
+        <ol class="ko">
+          <li>일일 보급 받기 (+20)</li>
+          <li>선호 디비전 금고 10개 열기 (+30)</li>
+          <li>남는 열쇠는 보관</li>
+        </ol>
+        <ol class="en">
+          <li>Claim Daily Supply (+20)</li>
+          <li>Open 10 of your preferred division's Vaults (+30)</li>
+          <li>Keep the rest of your keys</li>
+        </ol>
+        <p class="small"><span class="ko">11개째부터는 1개당 숙련 1이라 지금 열든 나중에 열든 숙련은 같습니다. 높은 단계에서 열면 더 좋은 릴이 나옵니다.</span><span class="en">From the 11th, each Vault gives 1 Mastery whenever you open it, and later tiers give better Reels.</span></p>
+      </div>
+    </div>
+
+    <div class="tbl"><table>
+      <thead><tr><th><span class="ko">금고</span><span class="en">Vault</span></th><th class="c"><span class="ko">숙련</span><span class="en">Mastery</span></th><th class="c"><span class="ko">일반</span><span class="en">Common</span></th><th class="c"><span class="ko">희귀</span><span class="en">Rare</span></th><th class="c"><span class="ko">전설</span><span class="en">Legend</span></th><th class="c"><span class="ko">운명</span><span class="en">Fate</span></th><th class="c"><span class="ko">이펙터</span><span class="en">Effector</span></th><th class="c"><span class="ko">도감 배수</span><span class="en">Record mult.</span></th><th class="c"><span class="ko">이펙터 칸</span><span class="en">Effector slots</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="ko">아이언</span><span class="en">Iron</span></td><td class="c">0</td><td class="c">100%</td><td class="c">-</td><td class="c">-</td><td class="c">-</td><td class="c">-</td><td class="c">×1</td><td class="c">0</td></tr>
+        <tr><td><span class="ko">브론즈</span><span class="en">Bronze</span></td><td class="c">100</td><td class="c">75%</td><td class="c">25%</td><td class="c">-</td><td class="c">-</td><td class="c">-</td><td class="c">×1.05</td><td class="c">0</td></tr>
+        <tr><td><span class="ko">실버</span><span class="en">Silver</span></td><td class="c">300</td><td class="c">55%</td><td class="c">45%</td><td class="c">-</td><td class="c">-</td><td class="c">-</td><td class="c">×1.1</td><td class="c">0</td></tr>
+        <tr class="hl"><td><strong><span class="ko">골드</span><span class="en">Gold</span></strong></td><td class="c">700</td><td class="c">45%</td><td class="c">45%</td><td class="c">10%</td><td class="c">-</td><td class="c">1%</td><td class="c">×1.15</td><td class="c">1</td></tr>
+        <tr><td><span class="ko">플래티넘</span><span class="en">Platinum</span></td><td class="c">1,600</td><td class="c">-</td><td class="c">75%</td><td class="c">25%</td><td class="c">-</td><td class="c">1.5%</td><td class="c">×1.2</td><td class="c">2</td></tr>
+        <tr><td><span class="ko">다이아</span><span class="en">Diamond</span></td><td class="c">3,000</td><td class="c">-</td><td class="c">60%</td><td class="c">40%</td><td class="c">-</td><td class="c">2%</td><td class="c">×1.25</td><td class="c">2</td></tr>
+        <tr><td><span class="ko">마스터</span><span class="en">Master</span></td><td class="c">5,600</td><td class="c">-</td><td class="c">-</td><td class="c">85%</td><td class="c">15%</td><td class="c">3%</td><td class="c">×1.3</td><td class="c">3</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3><span class="ko">하루 50씩 모을 때</span><span class="en">At 50 Mastery a day</span></h3>
+    <div class="tl">
+      <div><b><span class="ko">브론즈</span><span class="en">Bronze</span></b><span>100 · <em><span class="ko">2일차</span><span class="en">day 2</span></em></span></div>
+      <div><b><span class="ko">실버</span><span class="en">Silver</span></b><span>300 · <em><span class="ko">6일차</span><span class="en">day 6</span></em></span></div>
+      <div><b><span class="ko">골드</span><span class="en">Gold</span></b><span>700 · <em><span class="ko">14일차</span><span class="en">day 14</span></em></span></div>
+      <div><b><span class="ko">플래티넘</span><span class="en">Platinum</span></b><span>1,600 · <em><span class="ko">32일차</span><span class="en">day 32</span></em></span></div>
+      <div><b><span class="ko">다이아</span><span class="en">Diamond</span></b><span>3,000 · <em><span class="ko">60일차</span><span class="en">day 60</span></em></span></div>
+      <div><b><span class="ko">마스터</span><span class="en">Master</span></b><span>5,600 · <em><span class="ko">112일차</span><span class="en">day 112</span></em></span></div>
+    </div>
+
+    <h3><span class="ko">디비전별 잘 나오는 숫자 (50%)</span><span class="en">Frequent numbers by division (50%)</span></h3>
+    <div class="tbl"><table>
+      <thead><tr><th><span class="ko">금고</span><span class="en">Vault</span></th><th><span class="dv dust"><span class="ko">더스트 레드</span><span class="en">Dust Red</span></span></th><th><span class="dv north"><span class="ko">노던 콜드체인</span><span class="en">Northern Coldchain</span></span></th><th><span class="dv steam"><span class="ko">스팀 앤 코일</span><span class="en">Steam &amp; Coil</span></span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="ko">아이언</span><span class="en">Iron</span></td><td>A~3</td><td>10~K</td><td>4~6</td></tr>
+        <tr><td><span class="ko">브론즈</span><span class="en">Bronze</span></td><td>4~6</td><td>7~9</td><td>A~3</td></tr>
+        <tr><td><span class="ko">실버</span><span class="en">Silver</span></td><td>7~9</td><td>4~6</td><td>10~K</td></tr>
+        <tr><td><span class="ko">골드</span><span class="en">Gold</span></td><td>10~K</td><td>A~3</td><td>7~9</td></tr>
+        <tr><td><span class="ko">플래티넘 이상</span><span class="en">Platinum+</span></td><td colspan="3">A~10 (85%)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note">
+      <span class="ko"><strong>열쇠를 아껴 두는 이유:</strong> 아이언은 일반 릴만 나옵니다. 하루 10개 이후의 열쇠는 높은 단계에 도달한 뒤 쓰는 편이 이득입니다. 더스트 레드라면 골드 금고(10~K 50%, 전설 10%)가 결전 기록을 모으기 좋습니다.</span>
+      <span class="en"><strong>Why save keys:</strong> Iron only gives Commons. Keys beyond 10 a day are better spent after you reach a higher tier. For Dust Red, the Gold Vault (10-K 50%, Legend 10%) is the place to build Showdown Record.</span>
+    </div>
+  </div>
+</section>
+
+<section id="reel">
+  <div class="wrap">
+    <h2><span class="num">08</span><span class="ko">릴 육성</span><span class="en">Reels</span></h2>
+    <div class="grid g2">
+      <div>
+        <h4><span class="ko">숫자별 주 능력치 확률</span><span class="en">Main stat by number</span></h4>
+        <div class="tbl narrow"><table>
+          <thead><tr><th><span class="ko">숫자</span><span class="en">Number</span></th><th class="c"><span class="ko">공격력</span><span class="en">ATK</span></th><th class="c"><span class="ko">방어력</span><span class="en">DEF</span></th><th class="c"><span class="ko">체력</span><span class="en">HP</span></th><th class="c"><span class="ko">높게 나옴</span><span class="en">Rolls high</span></th></tr></thead>
+          <tbody>
+            <tr><td>A~3</td><td class="c">25%</td><td class="c">25%</td><td class="c">50%</td><td class="c"><span class="ko">체력</span><span class="en">HP</span></td></tr>
+            <tr><td>4~6</td><td class="c">34%</td><td class="c">33%</td><td class="c">33%</td><td class="c">-</td></tr>
+            <tr><td>7~9</td><td class="c">25%</td><td class="c">50%</td><td class="c">25%</td><td class="c"><span class="ko">방어력</span><span class="en">DEF</span></td></tr>
+            <tr class="hl"><td>10~K</td><td class="c">50%</td><td class="c">25%</td><td class="c">25%</td><td class="c"><span class="ko">공격력</span><span class="en">ATK</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h4><span class="ko">레어도</span><span class="en">Rarity</span></h4>
+        <div class="tbl narrow"><table>
+          <thead><tr><th><span class="ko">레어도</span><span class="en">Rarity</span></th><th class="c"><span class="ko">처음 라벨</span><span class="en">Labels</span></th><th class="c"><span class="ko">족보 점수</span><span class="en">Hand pts</span></th><th class="c"><span class="ko">분해 샤드</span><span class="en">Shards</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="rar common"><span class="ko">일반</span><span class="en">Common</span></span></td><td class="c">1</td><td class="c">1</td><td class="c">2</td></tr>
+            <tr><td><span class="rar rare"><span class="ko">희귀</span><span class="en">Rare</span></span></td><td class="c">2</td><td class="c">2</td><td class="c">4</td></tr>
+            <tr><td><span class="rar legend"><span class="ko">전설</span><span class="en">Legend</span></span></td><td class="c">3</td><td class="c">3</td><td class="c">10</td></tr>
+            <tr><td><span class="rar fate"><span class="ko">운명</span><span class="en">Fate</span></span></td><td class="c">4</td><td class="c">4</td><td class="c">20</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="tbl"><table>
+      <thead><tr><th><span class="ko">기능</span><span class="en">Action</span></th><th><span class="ko">내용</span><span class="en">What it does</span></th><th><span class="ko">주의</span><span class="en">Watch out</span></th></tr></thead>
+      <tbody>
+        <tr><td><strong><span class="ko">강화</span><span class="en">Enhance</span></strong></td><td><span class="ko">샤드로 최대 +20. +5 · +10 · +15 · +20마다 라벨 추가 또는 다시 굴림.</span><span class="en">Up to +20 with Shards. A label is added or rolled at +5, +10, +15, +20.</span></td><td><span class="ko">되돌릴 수 없고, 쓴 샤드는 분해 · 리마스터해도 돌아오지 않습니다.</span><span class="en">Can't be undone; Shards spent are not returned by Salvage or Remaster.</span></td></tr>
+        <tr><td><strong><span class="ko">라벨연마</span><span class="en">Label Polish</span></strong></td><td><span class="ko">가장 낮게 굴려진 라벨 값을 다시 굴림. 종류는 그대로, 값만 오름.</span><span class="en">Rerolls the lowest label roll. Type stays, only the value can rise.</span></td><td><span class="ko">낮게 나오면 기존 값 유지, 샤드는 소모.</span><span class="en">A lower result keeps the old value but still costs Shards.</span></td></tr>
+        <tr><td><strong><span class="ko">리마스터</span><span class="en">Remaster</span></strong></td><td><span class="ko">같은 디비전 · 같은 숫자 · 같은 레어도 이상 릴 1장 사용. 최대 5회, 1회마다 도감 +0.8%p.</span><span class="en">Uses 1 Reel of the same division and number, same rarity or higher. Up to 5 times; each adds +0.8%p to the Record.</span></td><td><span class="ko">재료 릴은 사라집니다. 덱 · 잠금 릴은 재료 불가.</span><span class="en">The material is consumed. Deck or locked Reels can't be used.</span></td></tr>
+        <tr><td><strong><span class="ko">분해</span><span class="en">Salvage</span></strong></td><td><span class="ko">릴을 샤드로 (일반 2 · 희귀 4 · 전설 10 · 운명 20).</span><span class="en">Turns Reels into Shards (Common 2, Rare 4, Legend 10, Fate 20).</span></td><td><span class="ko">덱 · 잠금 릴은 분해되지 않습니다. 아끼는 릴은 잠그세요.</span><span class="en">Deck and locked Reels are protected. Lock the ones you want to keep.</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note red"><span class="ko"><strong>일반 릴에 샤드를 많이 쓰지 마세요.</strong> 샤드는 돌아오지 않고, 일반 릴은 나중에 높은 레어도로 교체됩니다.</span><span class="en"><strong>Don't sink Shards into Commons.</strong> Shards don't come back, and Commons get replaced by rarer Reels.</span></div>
+  </div>
+</section>
+
+<section id="record">
+  <div class="wrap">
+    <h2><span class="num">09</span><span class="ko">도감 효과</span><span class="en">Record effects</span></h2>
+    <div class="grid g2">
+      <div class="panel">
+        <h4><span class="ko">켜지는 조건</span><span class="en">How it turns on</span></h4>
+        <ul class="ko">
+          <li>선호 디비전 릴을 레어도별로 <strong>A~K 13종 모두</strong> 모으면 그 줄이 켜집니다 (×0.6).</li>
+          <li>12/13처럼 한 칸이라도 비면 효과가 없습니다.</li>
+          <li>리마스터 1회마다 +0.8%p, 금고 단계 배수 적용 (×1 ~ ×1.3).</li>
+          <li>덱에 넣지 않아도 보관함에 있으면 됩니다.</li>
+        </ul>
+        <ul class="en">
+          <li>Own <strong>all 13 numbers (A-K)</strong> of your preferred division at a rarity to turn that row on (×0.6).</li>
+          <li>Even 12/13 gives nothing.</li>
+          <li>+0.8%p per Remaster, times the Vault tier multiplier (×1 to ×1.3).</li>
+          <li>Reels only need to be in Storage.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4><span class="ko">팁</span><span class="en">Tips</span></h4>
+        <ul class="ko">
+          <li>숫자마다 1장은 꼭 남겨 두세요. 분해하면 칸이 빕니다.</li>
+          <li>중복 릴은 분해 전에 리마스터 재료로 쓸 수 있는지 확인하세요.</li>
+          <li>희귀 이상 줄은 그 레어도 릴 13종이 필요합니다.</li>
+        </ul>
+        <ul class="en">
+          <li>Keep one of every number; salvaging the last one empties the slot.</li>
+          <li>Check duplicates for Remaster use before salvaging.</li>
+          <li>Rare and higher rows need 13 Reels of that rarity.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th><span class="ko">도감</span><span class="en">Record</span></th><th><span class="dv dust"><span class="ko">더스트 레드</span><span class="en">Dust Red</span></span></th><th><span class="dv north"><span class="ko">노던 콜드체인</span><span class="en">Northern Coldchain</span></span></th><th><span class="dv steam"><span class="ko">스팀 앤 코일</span><span class="en">Steam &amp; Coil</span></span></th><th class="c"><span class="ko">전투력</span><span class="en">Power</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="rar common"><span class="ko">일반</span><span class="en">Common</span></span></td><td><span class="ko">공격력</span><span class="en">ATK</span></td><td><span class="ko">방어력</span><span class="en">DEF</span></td><td><span class="ko">체력</span><span class="en">HP</span></td><td class="c">+1%</td></tr>
+        <tr><td><span class="rar rare"><span class="ko">희귀</span><span class="en">Rare</span></span></td><td><strong><span class="ko">잔상</span><span class="en">Afterimage</span></strong><br><span class="small"><span class="ko">같은 대상을 연속 공격하면 공격력 증가</span><span class="en">ATK up when attacking the same target in a row</span></span></td><td><strong><span class="ko">포착</span><span class="en">Lock-On</span></strong><br><span class="small"><span class="ko">전투 시작 후 몇 턴간 아군 효과 적중 증가</span><span class="en">Team Effect Hit up for the first turns</span></span></td><td><strong><span class="ko">관통</span><span class="en">Pierce</span></strong><br><span class="small"><span class="ko">적 방어력 일부 무시</span><span class="en">Ignores part of enemy DEF</span></span></td><td class="c">+1.5%</td></tr>
+        <tr><td><span class="rar legend"><span class="ko">전설</span><span class="en">Legend</span></span></td><td><strong><span class="ko">파쇄</span><span class="en">Shatter</span></strong><br><span class="small"><span class="ko">적 처치 시 아군 치명 피해 증가 (최대 3중첩) + 치명타를 맞은 적 회복 · 정화 30% 감소</span><span class="en">Kills raise team Crit DMG (3 stacks) + enemies hit by crits get 30% less recovery/cleanse</span></span></td><td><strong><span class="ko">경화</span><span class="en">Harden</span></strong><br><span class="small"><span class="ko">피격 시 받는 피해 감소 (최대 3중첩) + 치명타 · 처치 연쇄 효과 50% 감소</span><span class="en">Damage taken down when hit (3 stacks) + crits/kill chains against allies -50%</span></span></td><td><strong><span class="ko">장막</span><span class="en">Veil</span></strong><br><span class="small"><span class="ko">턴 시작마다 효과 저항 증가 (최대 3중첩) + 적 중첩 효과 40% 감소</span><span class="en">Effect RES up each turn (3 stacks) + enemy stacks -40%</span></span></td><td class="c">+2%</td></tr>
+        <tr><td><span class="rar fate"><span class="ko">운명</span><span class="en">Fate</span></span></td><td><span class="ko">공격력 추가</span><span class="en">Extra ATK</span></td><td><span class="ko">방어력 추가</span><span class="en">Extra DEF</span></td><td><span class="ko">체력 추가</span><span class="en">Extra HP</span></td><td class="c">+3%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small"><span class="ko">더스트 레드의 잔상은 한 대상만 계속 때리는 보스전에서 특히 잘 맞습니다.</span><span class="en">Dust Red's Afterimage fits boss fights, where you keep hitting one target.</span></p>
+  </div>
+</section>
+
+<section id="effector">
+  <div class="wrap">
+    <h2><span class="num">10</span><span class="ko">이펙터</span><span class="en">Effectors</span></h2>
+    <div class="grid g2">
+      <div class="panel">
+        <h4><span class="ko">얻는 법</span><span class="en">How to get them</span></h4>
+        <ul class="ko">
+          <li>금고 단계에 처음 도달하면 1개 (골드 · 플래티넘 · 다이아 · 마스터)</li>
+          <li>골드 이상 금고에서 낮은 확률 (1% ~ 3%)</li>
+          <li>같은 이펙터를 모으면 등급 상승. 핀 차지 · 퓨즈 와이어 · 콜드 록은 등급 2부터 추가 효과</li>
+        </ul>
+        <ul class="en">
+          <li>1 when you first reach Gold, Platinum, Diamond and Master</li>
+          <li>Small drop chance from Gold+ Vaults (1% to 3%)</li>
+          <li>Duplicates raise the grade. Pin Charge, Fuse Wire and Cold Lock gain an extra effect from grade 2</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4><span class="ko">장착 칸</span><span class="en">Slots</span></h4>
+        <ul class="ko"><li>골드 1칸 · 플래티넘 2칸 · 다이아 2칸 · 마스터 3칸</li><li>디비전마다 전용 이펙터 4종</li></ul>
+        <ul class="en"><li>Gold 1 · Platinum 2 · Diamond 2 · Master 3</li><li>4 exclusive Effectors per division</li></ul>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div>
+        <h3 style="color:var(--dust)"><span class="ko">더스트 레드</span><span class="en">Dust Red</span></h3>
+        <div class="grid">
+          <div class="fxc"><div class="h"><b><span class="ko">핀 차지</span><span class="en">Pin Charge</span></b><span><span class="ko">골드</span><span class="en">Gold</span></span></div><p><span class="ko">전투 시작 후 처음 3번의 공격은 반드시 치명타. 등급 2부터 그 공격의 치명 피해 증가.</span><span class="en">The first 3 attacks of a battle always crit. From grade 2, those attacks deal more Crit DMG.</span></p></div>
+          <div class="fxc"><div class="h"><b><span class="ko">퓨즈 와이어</span><span class="en">Fuse Wire</span></b><span><span class="ko">플래티넘</span><span class="en">Platinum</span></span></div><p><span class="ko">적을 쓰러뜨리면 즉시 한 번 더 공격 (전투마다 2회). 등급 2부터 추가 공격 피해 증가.</span><span class="en">A kill grants one more attack right away (2 per battle). From grade 2, the extra attack hits harder.</span></p></div>
+          <div class="fxc"><div class="h"><b><span class="ko">케이브인</span><span class="en">Cave-In</span></b><span><span class="ko">다이아</span><span class="en">Diamond</span></span></div><p><span class="ko">적 처치마다 아군 관통력 증가 (최대 3중첩). 최대 중첩이면 다음 공격이 광역.</span><span class="en">Each kill raises team Penetration (3 stacks); at max stacks the next attack hits all enemies.</span></p></div>
+          <div class="fxc"><div class="h"><b><span class="ko">블라스트 캡</span><span class="en">Blast Cap</span></b><span><span class="ko">마스터</span><span class="en">Master</span></span></div><p><span class="ko">체력 30% 이하인 적에게 주는 피해 증가.</span><span class="en">More damage to enemies at 30% HP or lower.</span></p></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="color:var(--north)"><span class="ko">노던 콜드체인</span><span class="en">Northern Coldchain</span></h3>
+        <div class="grid">
+          <div class="fxc"><div class="h"><b><span class="ko">프로스트 앵커</span><span class="en">Frost Anchor</span></b><span><span class="ko">골드</span><span class="en">Gold</span></span></div><p><span class="ko">피격마다 서리 1중첩. 5중첩이면 아군 전체에 방어력 비례 보호막 후 초기화.</span><span class="en">1 Frost stack per hit taken; at 5, shields all allies based on DEF and resets.</span></p></div>
+          <div class="fxc"><div class="h"><b><span class="ko">아이스 시어</span><span class="en">Ice Shear</span></b><span><span class="ko">플래티넘</span><span class="en">Platinum</span></span></div><p><span class="ko">체력이 가장 낮은 아군이 받는 피해 감소.</span><span class="en">The lowest-HP ally takes less damage.</span></p></div>
+          <div class="fxc"><div class="h"><b><span class="ko">콜드 록</span><span class="en">Cold Lock</span></b><span><span class="ko">다이아</span><span class="en">Diamond</span></span></div><p><span class="ko">쓰러질 피해를 받으면 체력 1로 버팀 (전투마다 1회). 등급 2부터 버틴 아군 받는 피해 감소.</span><span class="en">Survive a lethal hit at 1 HP (once per battle). From grade 2, that ally takes less damage.</span></p></div>
+          <div class="fxc"><div class="h"><b><span class="ko">화이트아웃</span><span class="en">Whiteout</span></b><span><span class="ko">마스터</span><span class="en">Master</span></span></div><p><span class="ko">3턴부터 매 턴 아군 방어력 증가 (최대 5중첩).</span><span class="en">From turn 3, team DEF rises every turn (5 stacks).</span></p></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="color:var(--steam)"><span class="ko">스팀 앤 코일</span><span class="en">Steam &amp; Coil</span></h3>
+        <div class="grid">
+          <div class="fxc"><div class="h"><b><span class="ko">밸브 버스트</span><span class="en">Valve Burst</span></b><span><span class="ko">골드</span><span class="en">Gold</span></span></div><p><span class="ko">3턴마다 아군 전체 체력 회복.</span><span class="en">Heals all allies every 3 turns.</span></p></div>
+          <div class="fxc"><div class="h"><b><span class="ko">피스톤 훅</span><span class="en">Piston Hook</span></b><span><span class="ko">플래티넘</span><span class="en">Platinum</span></span></div><p><span class="ko">공격 시 일정 확률로 대상 기절 (효과 적중 적용).</span><span class="en">Attacks may stun the target (uses Effect Hit).</span></p></div>
+          <div class="fxc"><div class="h"><b><span class="ko">보일러 필드</span><span class="en">Boiler Field</span></b><span><span class="ko">다이아</span><span class="en">Diamond</span></span></div><p><span class="ko">전투 시작 시 적 전체 속도 감소 (2턴).</span><span class="en">Slows all enemies for 2 turns at battle start.</span></p></div>
+          <div class="fxc"><div class="h"><b><span class="ko">커플링</span><span class="en">Coupling</span></b><span><span class="ko">마스터</span><span class="en">Master</span></span></div><p><span class="ko">아군이 CC에 걸리면 즉시 해제하고 체력 회복 (전투마다 2회).</span><span class="en">Instantly removes CC from an ally and heals them (2 per battle).</span></p></div>
+        </div>
+      </div>
+    </div>
+    <p class="small"><span class="ko">수치는 이펙터 등급에 따라 달라지므로 게임 내 이펙터 정보에서 확인하세요.</span><span class="en">Values depend on Effector grade; check the in-game Effector info.</span></p>
+  </div>
+</section>
+
+<!-- ================= PART 4 ================= -->
+<div class="part-head" id="p4"><div class="wrap"><b>PART 4</b><span class="ko">진행 가이드</span><span class="en">Game plan</span></div></div>
+
+<section id="plan">
+  <div class="wrap">
+    <h2><span class="num">11</span><span class="ko">추천 진행 순서</span><span class="en">Recommended plan</span></h2>
+    <div class="grid g2">
+      <div class="panel">
+        <h4><span class="ko">첫날</span><span class="en">Day 1</span></h4>
+        <ol class="ko">
+          <li>선호 디비전 고르기 (피해량 목적이면 더스트 레드)</li>
+          <li>일일 보급 받기</li>
+          <li>선호 디비전 금고 10개 열기</li>
+          <li>족보 맞추기: 이중 기록 → 연속 교전 → A-2-3-4-5 작전 일지</li>
+          <li>남는 열쇠는 보관</li>
+        </ol>
+        <ol class="en">
+          <li>Pick a division (Dust Red for damage)</li>
+          <li>Claim Daily Supply</li>
+          <li>Open 10 preferred-division Vaults</li>
+          <li>Build a hand: Double Record → Chain Engagement → A-2-3-4-5 Operation Log</li>
+          <li>Keep the remaining keys</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h4><span class="ko">매일</span><span class="en">Every day</span></h4>
+        <ol class="ko">
+          <li>일일 보급 + 금고 10개 (숙련 50)</li>
+          <li>새 릴로 족보 · 레어도 개선</li>
+          <li>도감 빈칸 숫자 확인</li>
+          <li>중복 릴은 리마스터 우선, 나머지 분해</li>
+        </ol>
+        <ol class="en">
+          <li>Daily Supply + 10 Vaults (50 Mastery)</li>
+          <li>Improve the hand or its rarity</li>
+          <li>Check missing Record numbers</li>
+          <li>Duplicates: Remaster first, then Salvage</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h4><span class="ko">브론즈 · 실버 (2~13일차)</span><span class="en">Bronze, Silver (days 2-13)</span></h4>
+        <ul class="ko"><li>희귀 릴로 같은 족보 교체 → 족보 효과 상승</li><li>일반 도감 13종 완성</li><li>강화는 오래 쓸 릴만</li></ul>
+        <ul class="en"><li>Swap the same hand to Rare Reels for a bigger bonus</li><li>Complete the 13 Common Records</li><li>Enhance only Reels you'll keep</li></ul>
+      </div>
+      <div class="panel">
+        <h4><span class="ko">골드 (14일차~)</span><span class="en">Gold (day 14+)</span></h4>
+        <ul class="ko"><li>이펙터 칸 1개 + 첫 이펙터 (더스트: 핀 차지)</li><li>전설 10%, 더스트는 10~K 50% → 결전 기록</li><li>모아 둔 열쇠는 이때 사용</li></ul>
+        <ul class="en"><li>1 Effector slot + first Effector (Dust: Pin Charge)</li><li>Legend 10%; Dust rolls 10-K 50% → Showdown Record</li><li>Spend saved keys here</li></ul>
+      </div>
+    </div>
+    <h3><span class="ko">자주 하는 실수</span><span class="en">Common mistakes</span></h3>
+    <ul class="ko">
+      <li>열쇠를 아이언 금고에서 한꺼번에 다 씀 → 일반 릴만 쌓임</li>
+      <li>일반 릴을 +20까지 강화 → 샤드 회수 불가</li>
+      <li>숫자별 마지막 1장을 분해 → 도감 효과 꺼짐</li>
+      <li>족보 효과가 표보다 작아서 버그로 착각 → 레어도 합에 비례</li>
+      <li>선호 디비전 변경 직후 효과 기대 → 다음 날 05:00 적용</li>
+    </ul>
+    <ul class="en">
+      <li>Spending every key in the Iron Vault → only Commons</li>
+      <li>Enhancing Commons to +20 → Shards are gone for good</li>
+      <li>Salvaging the last copy of a number → Record switches off</li>
+      <li>Thinking a small hand bonus is a bug → it scales with rarity</li>
+      <li>Expecting a division change right away → it applies at 05:00 next day</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2><span class="num">12</span><span class="ko">자주 묻는 것</span><span class="en">FAQ</span></h2>
+    <details><summary><span class="ko">족보의 디비전과 선호 디비전이 달라도 되나요?</span><span class="en">Can my hand use a different division than my preferred one?</span></summary>
+      <p><span class="ko">됩니다. 족보 효과는 디비전과 관계없이 적용됩니다. "같은 디비전" 조건은 5장이 한 디비전이기만 하면 됩니다. 다만 숙련과 도감은 디비전마다 따로라 보통은 선호 디비전 금고를 여는 편이 효율적입니다.</span><span class="en">Yes. Hand bonuses don't depend on division; "same division" just means all five share one. Mastery and Records are per division, though, so your preferred division's Vault is usually the efficient choice.</span></p>
+    </details>
+    <details><summary><span class="ko">A는 낮은 숫자인가요, 높은 숫자인가요?</span><span class="en">Is A low or high?</span></summary>
+      <p><span class="ko">둘 다입니다. 10-J-Q-K-A에서는 K 다음, A-2-3-4-5에서는 2 앞에 이어집니다.</span><span class="en">Both: after K in 10-J-Q-K-A, and before 2 in A-2-3-4-5.</span></p>
+    </details>
+    <details><summary><span class="ko">족보가 여러 개 성립하면?</span><span class="en">What if several hands apply?</span></summary>
+      <p><span class="ko">전투력이 가장 높은 하나만 적용됩니다. 예를 들어 작전 일지는 연속 교전과 단독 작전 조건도 만족하지만 작전 일지만 적용됩니다.</span><span class="en">Only the highest-Power one. Operation Log also meets Chain Engagement and Solo Operation, but only Operation Log applies.</span></p>
+    </details>
+    <details><summary><span class="ko">같은 릴은 몇 장까지?</span><span class="en">How many copies of one Reel?</span></summary>
+      <p><span class="ko">2장까지. 같은 디비전의 같은 숫자가 같은 릴입니다. 그래서 같은 숫자 3장 이상 족보는 여러 디비전이 필요합니다.</span><span class="en">Two. Same division + same number = same Reel, so 3+ of a number needs several divisions.</span></p>
+    </details>
+    <details><summary><span class="ko">도감 효과가 0%로 나와요.</span><span class="en">My Record effect shows 0%.</span></summary>
+      <p><span class="ko">그 레어도 줄의 A~K 13종이 모두 있어야 켜집니다. 효과 탭의 숫자(예: 11/13)를 확인하세요.</span><span class="en">A row needs all 13 numbers (A-K) of that rarity. Check the count (e.g. 11/13) on the Effects tab.</span></p>
+    </details>
+    <details><summary><span class="ko">하루 첫 10개 ×3은 디비전마다 따로인가요?</span><span class="en">Is the daily ×3 per division?</span></summary>
+      <p><span class="ko">게임 내 설명은 "하루 첫 10개"로만 되어 있습니다. 헷갈린다면 선호 디비전 금고에서 하루 10개를 여는 것이 가장 안전합니다.</span><span class="en">The game only says "first 10 each day". Opening 10 in your preferred division's Vault is the safe choice.</span></p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="ko">다이너마이트 블루 1.0.13 기준 릴테이프 정리. 수치와 명칭은 게임 내 정보 화면 기준이며 업데이트에 따라 달라질 수 있습니다.</span>
+    <span class="en">Dynamite Blue Reel Tape guide, as of 1.0.13. Values and names follow the in-game info screens and may change with updates.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var NUMS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+  var DIVS = ['dust', 'north', 'steam'];
+  var T = {
+    ko: { dust: '더스트', north: '노던', steam: '스팀', rar: ['일반','희귀','전설','운명'],
+          none: '족보 없음', noneC: '같은 숫자 2장부터 맞춰 보세요.', pts: '족보 점수', of: '표 값의', actual: '실제 효과',
+          dup: '같은 릴(같은 디비전 · 같은 숫자)은 덱에 2장까지만 넣을 수 있습니다. 이 조합은 실제 덱에서 불가능합니다.',
+          presets: ['초반 작전 일지', '결전 기록', '연속 교전', '연합 작전', '이중 기록'], title: '릴테이프 가이드 | 다이너마이트 블루', btn: 'English' },
+    en: { dust: 'Dust', north: 'Northern', steam: 'Steam', rar: ['Common','Rare','Legend','Fate'],
+          none: 'No Hand', noneC: 'Start with two of the same number.', pts: 'Hand points', of: 'of table value', actual: 'Actual bonus',
+          dup: 'A deck can hold only 2 of the same Reel (same division + number). This combination is not possible in a real deck.',
+          presets: ['Early Operation Log', 'Showdown Record', 'Chain Engagement', 'Joint Operation', 'Double Record'], title: 'Reel Tape Guide | Dynamite Blue', btn: '한국어' }
+  };
+  var HANDS = {
+    five:  { r: 10, ko: '연합 작전', en: 'Joint Operation', cko: '같은 숫자 5장 (세 디비전)', cen: 'Five of the same number (three divisions)', s: [['atk',.8],['def',1.7],['hp',.9]] },
+    royal: { r: 9,  ko: '결전 기록', en: 'Showdown Record', cko: '같은 디비전 10 J Q K A', cen: 'Same division 10 J Q K A', s: [['atk',1],['crit',1]] },
+    sf:    { r: 8,  ko: '작전 일지', en: 'Operation Log', cko: '같은 디비전 + 숫자 5개가 이어짐', cen: 'Same division + 5 in a row', s: [['atk',.6],['def',1.5],['hp',.7]] },
+    four:  { r: 7,  ko: '사중 기록', en: 'Quad Record', cko: '같은 숫자 4장', cen: 'Four of the same number', s: [['atk',1],['crit',.4]] },
+    full:  { r: 6,  ko: '협공', en: 'Pincer Attack', cko: '같은 숫자 3장 + 같은 숫자 2장', cen: '3 of a number + 2 of a number', s: [['def',1.7],['hp',.9]] },
+    flush: { r: 5,  ko: '단독 작전', en: 'Solo Operation', cko: '5장 모두 같은 디비전', cen: 'All 5 from the same division', s: [['atk',.4],['def',.9],['hp',.5]] },
+    str:   { r: 4,  ko: '연속 교전', en: 'Chain Engagement', cko: '숫자 5개가 이어짐', cen: '5 numbers in a row', s: [['atk',.6],['crit',.6]] },
+    three: { r: 3,  ko: '삼중 기록', en: 'Triple Record', cko: '같은 숫자 3장', cen: 'Three of the same number', s: [['hp',1.3]] },
+    two:   { r: 2,  ko: '두 교전', en: 'Two Engagements', cko: '같은 숫자 2장 두 쌍', cen: 'Two pairs', s: [['def',1],['hp',.6]] },
+    pair:  { r: 1,  ko: '이중 기록', en: 'Double Record', cko: '같은 숫자 2장', cen: 'Two of the same number', s: [['atk',.6]] }
+  };
+  var STAT = { ko: { atk: '공격력', def: '방어력', hp: '체력', crit: '치명 확률' }, en: { atk: 'ATK', def: 'DEF', hp: 'HP', crit: 'Crit Rate' } };
+  var PRESETS = [
+    [[1,'dust',0],[2,'dust',0],[3,'dust',0],[4,'dust',0],[5,'dust',0]],
+    [[10,'dust',1],[11,'dust',1],[12,'dust',2],[13,'dust',1],[1,'dust',1]],
+    [[3,'dust',0],[4,'north',0],[5,'steam',0],[6,'dust',0],[7,'north',0]],
+    [[6,'dust',2],[6,'dust',2],[6,'north',2],[6,'north',2],[6,'steam',2]],
+    [[7,'dust',0],[7,'north',0],[2,'steam',0],[9,'dust',0],[13,'north',0]]
+  ];
+  var deck = PRESETS[0].map(function (c) { return { n: c[0], d: c[1], r: c[2] }; });
+  var lang = 'ko';
+
+  function evaluate() {
+    var cnt = {}, divs = {}, same = {};
+    deck.forEach(function (c) {
+      cnt[c.n] = (cnt[c.n] || 0) + 1;
+      divs[c.d] = 1;
+      var k = c.d + c.n; same[k] = (same[k] || 0) + 1;
+    });
+    var dup = Object.keys(same).some(function (k) { return same[k] > 2; });
+    var counts = Object.keys(cnt).map(function (k) { return cnt[k]; }).sort(function (a, b) { return b - a; });
+    var flush = Object.keys(divs).length === 1;
+    var vals = Object.keys(cnt).map(Number).sort(function (a, b) { return a - b; });
+    var royalSet = vals.length === 5 && vals.join() === '1,10,11,12,13';
+    var straight = vals.length === 5 && (vals[4] - vals[0] === 4 || royalSet);
+    var h = null;
+    if (counts[0] === 5) h = 'five';
+    else if (flush && royalSet) h = 'royal';
+    else if (flush && straight) h = 'sf';
+    else if (counts[0] === 4) h = 'four';
+    else if (counts[0] === 3 && counts[1] === 2) h = 'full';
+    else if (flush) h = 'flush';
+    else if (straight) h = 'str';
+    else if (counts[0] === 3) h = 'three';
+    else if (counts[0] === 2 && counts[1] === 2) h = 'two';
+    else if (counts[0] === 2) h = 'pair';
+    var pts = deck.reduce(function (a, c) { return a + c.r + 1; }, 0);
+    return { h: h, pts: pts, dup: dup };
+  }
+
+  function fmt(x) { return (Math.round(x * 100) / 100).toString(); }
+
+  function renderResult() {
+    var t = T[lang], e = evaluate(), el = document.getElementById('result');
+    var share = e.pts / 20;
+    var html = '';
+    if (!e.h) {
+      html = '<div class="rn">' + t.none + '</div><div class="rc">' + t.noneC + '</div>';
+    } else {
+      var H = HANDS[e.h];
+      html = '<div class="rn">' + H[lang] + ' <span class="small">#' + H.r + '</span></div>' +
+             '<div class="rc">' + (lang === 'ko' ? H.cko : H.cen) + '</div>' +
+             '<div class="rs">' + t.pts + ': <strong>' + e.pts + ' / 20</strong> (' + (lang === 'ko' ? t.of + ' ' + Math.round(share * 100) + '%' : Math.round(share * 100) + '% ' + t.of) + ')</div>' +
+             '<div class="rs">' + t.actual + ': <strong>' + H.s.map(function (s) { return STAT[lang][s[0]] + ' +' + fmt(s[1] * share) + '%'; }).join(' / ') + '</strong></div>';
+    }
+    if (e.dup) html += '<div class="warn">' + t.dup + '</div>';
+    el.innerHTML = html;
+  }
+
+  function renderSlots() {
+    var t = T[lang], box = document.getElementById('slots');
+    box.innerHTML = '';
+    deck.forEach(function (c, i) {
+      var s = document.createElement('div'); s.className = 'slot';
+      var r = document.createElement('i'); r.className = 'reel ' + c.d; r.textContent = NUMS[c.n - 1]; s.appendChild(r);
+      var ns = document.createElement('select'); ns.setAttribute('aria-label', 'number');
+      NUMS.forEach(function (n, j) { var o = document.createElement('option'); o.value = j + 1; o.textContent = n; if (j + 1 === c.n) o.selected = true; ns.appendChild(o); });
+      ns.onchange = function () { c.n = +ns.value; renderSlots(); renderResult(); };
+      s.appendChild(ns);
+      var db = document.createElement('div'); db.className = 'divbtns';
+      DIVS.forEach(function (d) {
+        var b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', 'var(--' + d + ')');
+        b.title = t[d]; b.setAttribute('aria-label', t[d]); if (c.d === d) b.className = 'on';
+        b.onclick = function () { c.d = d; renderSlots(); renderResult(); };
+        db.appendChild(b);
+      });
+      s.appendChild(db);
+      var rs = document.createElement('select'); rs.setAttribute('aria-label', 'rarity');
+      t.rar.forEach(function (n, j) { var o = document.createElement('option'); o.value = j; o.textContent = n; if (j === c.r) o.selected = true; rs.appendChild(o); });
+      rs.onchange = function () { c.r = +rs.value; renderResult(); };
+      s.appendChild(rs);
+      box.appendChild(s);
+    });
+  }
+
+  function renderPresets() {
+    var box = document.getElementById('presets'); box.innerHTML = '';
+    T[lang].presets.forEach(function (name, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = name;
+      b.onclick = function () { deck = PRESETS[i].map(function (c) { return { n: c[0], d: c[1], r: c[2] }; }); renderSlots(); renderResult(); };
+      box.appendChild(b);
+    });
+  }
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.title = T[l].title;
+    document.getElementById('langBtn').textContent = T[l].btn;
+    try {
+      var u = new URL(location.href);
+      if (l === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u.toString());
+    } catch (e) {}
+    renderPresets(); renderSlots(); renderResult();
+  }
+
+  document.getElementById('langBtn').onclick = function () { setLang(lang === 'ko' ? 'en' : 'ko'); };
+  var start = 'ko';
+  try { if (new URLSearchParams(location.search).get('lang') === 'en') start = 'en'; } catch (e) {}
+  setLang(start);
+})();
+</script>
+</body>
+</html>
